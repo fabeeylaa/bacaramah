@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 
 const heroThemes = [
-  { id: 'white', bg: '#FFFFFF', fg: '#1F2933', border: '#E6DFD0' },
-  { id: 'sepia', bg: '#FBF7EF', fg: '#433422', border: '#E6DFD0' },
-  { id: 'yellow', bg: '#FFF6D6', fg: '#433422', border: '#E6DFD0' },
-  { id: 'gray', bg: '#E8E8E8', fg: '#1F2933', border: '#C9C9C9' },
-  { id: 'dark', bg: '#1F2933', fg: '#E3F1EC', border: '#3E4C59' },
+  { id: 'white', label: 'Putih', bg: '#FFFFFF', fg: '#1F2933', border: '#E6DFD0' },
+  { id: 'sepia', label: 'Krem', bg: '#FBF7EF', fg: '#433422', border: '#E6DFD0' },
+  { id: 'yellow', label: 'Kuning', bg: '#FFF6D6', fg: '#433422', border: '#E6DFD0' },
+  { id: 'gray', label: 'Abu-abu', bg: '#E8E8E8', fg: '#1F2933', border: '#C9C9C9' },
+  { id: 'dark', label: 'Gelap', bg: '#1F2933', fg: '#E3F1EC', border: '#3E4C59' },
 ];
 
 const title = 'Membaca lebih nyaman untuk setiap mata';
@@ -25,16 +25,26 @@ const word = {
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
 };
 
+const sizeLabels = { sm: 'Kecil', md: 'Sedang', lg: 'Besar' };
+
 export default function Hero({ onEnter }) {
   const [theme, setTheme] = useState(heroThemes[0]);
   const [dyslexic, setDyslexic] = useState(false);
   const [size, setSize] = useState('md');
+  const [lineFocus, setLineFocus] = useState(true);
   const sizes = { sm: 'text-sm', md: 'text-base', lg: 'text-lg' };
 
   const words = title.split(' ');
 
+  const resetSettings = () => {
+    setTheme(heroThemes[0]);
+    setDyslexic(false);
+    setSize('md');
+    setLineFocus(true);
+  };
+
   return (
-    <section className="relative pt-20 pb-24 overflow-hidden bg-brand-surface">
+    <section className="relative pt-20 pb-24 overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
         {/* Left: Text */}
@@ -64,13 +74,13 @@ export default function Hero({ onEnter }) {
           <div className="flex gap-4">
             <button
               onClick={onEnter}
-              className="px-8 py-4 rounded-lg bg-brand text-white font-bold hover:bg-brand-dark transition-colors shadow-sm"
+              className="px-8 py-4 rounded-full bg-neutral-900 text-white font-semibold hover:bg-neutral-800 transition-all shadow-lg"
             >
               Mulai Membaca
             </button>
             <a
               href="#fitur"
-              className="px-8 py-4 rounded-lg border border-brand-border bg-white text-brand-text font-bold hover:bg-brand-light transition-colors"
+              className="px-8 py-4 rounded-full border border-neutral-200 bg-white text-neutral-800 font-medium hover:bg-neutral-50 transition-colors"
             >
               Pelajari Fitur
             </a>
@@ -89,12 +99,14 @@ export default function Hero({ onEnter }) {
           >
             <div className="px-4 py-3 border-b border-brand-border/30 flex items-center justify-between text-[10px] font-bold text-brand uppercase tracking-widest">
               <span>Pratinjau Baca</span>
-              <div className="flex gap-1">
+              <div className="flex gap-1" role="group" aria-label="Ukuran teks">
                 {['sm', 'md', 'lg'].map(s => (
                   <button
                     key={s}
                     onClick={() => setSize(s)}
-                    className={`w-6 h-6 rounded hover:bg-brand-light ${size === s ? 'bg-brand text-white' : 'text-brand'}`}
+                    aria-label={`Ukuran teks ${sizeLabels[s]}`}
+                    aria-pressed={size === s}
+                    className={`w-6 h-6 rounded hover:bg-brand-light ${size === s ? 'bg-brand text-white' : 'text-brand border border-brand-border/40'}`}
                   >
                     A
                   </button>
@@ -102,30 +114,57 @@ export default function Hero({ onEnter }) {
               </div>
             </div>
 
-            <div className={`p-6 transition-colors ${dyslexic ? 'font-dyslexic' : 'font-sans'} ${sizes[size]}`} style={{ color: theme.fg }}>
+            <div
+              className={`p-6 transition-colors text-left ${dyslexic ? 'font-dyslexic' : 'font-sans'} ${sizes[size]}`}
+              style={{ color: theme.fg, lineHeight: 1.7, maxWidth: '65ch', margin: '0 auto' }}
+            >
               <p className="mb-4">Ekosistem laut menyimpan ribuan spesies yang saling bergantung.</p>
-              <p className="bg-brand/10 border-l-2 border-brand pl-2 -ml-2 rounded-r mb-4">Memahami keseimbangan antara pemangsa dan mangsa adalah kunci.</p>
+              {lineFocus ? (
+                <p className="bg-brand/10 border-l-2 border-brand pl-3 -ml-3 rounded-r mb-4">Memahami keseimbangan antara pemangsa dan mangsa adalah kunci.</p>
+              ) : (
+                <p className="mb-4">Memahami keseimbangan antara pemangsa dan mangsa adalah kunci.</p>
+              )}
               <p>Mari jaga kelestariannya demi masa depan anak cucu kita bersama.</p>
             </div>
 
-            <div className="px-4 py-3 border-t border-brand-border/30 flex items-center justify-between">
-              <div className="flex items-center gap-2">
+            <div className="px-4 py-3 border-t border-brand-border/30 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2" role="group" aria-label="Pilihan warna latar">
                 {heroThemes.map(t => (
                   <button
                     key={t.id}
                     onClick={() => setTheme(t)}
-                    className="w-5 h-5 rounded-full border border-brand-border"
+                    aria-label={`Tema ${t.label || t.id}`}
+                    aria-pressed={theme.id === t.id}
+                    className={`w-6 h-6 rounded-full border transition-all ${theme.id === t.id ? 'border-brand-dark scale-110 ring-2 ring-brand' : 'border-brand-border'}`}
                     style={{ background: t.bg }}
-                    aria-label={`Pilih tema ${t.id}`}
                   />
                 ))}
               </div>
-              <button
-                onClick={() => setDyslexic(!dyslexic)}
-                className={`text-[10px] font-bold px-2 py-1 rounded ${dyslexic ? 'bg-brand text-white' : 'bg-brand-light text-brand'}`}
-              >
-                Font Disleksia
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setLineFocus(!lineFocus)}
+                  aria-pressed={lineFocus}
+                  aria-label="Fokus baris"
+                  className={`text-[10px] font-bold px-2 py-1 rounded ${lineFocus ? 'bg-brand text-white' : 'bg-brand-light text-brand'}`}
+                >
+                  Fokus
+                </button>
+                <button
+                  onClick={() => setDyslexic(!dyslexic)}
+                  aria-pressed={dyslexic}
+                  aria-label="Font disleksia"
+                  className={`text-[10px] font-bold px-2 py-1 rounded ${dyslexic ? 'bg-brand text-white' : 'bg-brand-light text-brand'}`}
+                >
+                  Disleksia
+                </button>
+                <button
+                  onClick={resetSettings}
+                  aria-label="Reset pengaturan"
+                  className="text-[10px] font-bold px-2 py-1 rounded bg-white text-brand border border-brand-border hover:bg-brand-light"
+                >
+                  Reset
+                </button>
+              </div>
             </div>
           </motion.div>
         </div>

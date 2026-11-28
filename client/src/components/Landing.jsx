@@ -6,7 +6,7 @@ import Footer from './Footer.jsx';
 
 export default function Landing({ onEnter }) {
   return (
-    <div className="min-h-[100dvh] bg-brand-surface text-brand-text font-sans antialiased flex flex-col">
+    <div className="min-h-[100dvh] bg-gradient-to-br from-[#DCE7F5] via-[#F6EFD9] to-[#FDE7D7] text-brand-text font-sans antialiased flex flex-col">
       <Navbar1 onEnter={onEnter} />
       <main className="flex-1">
         <Hero onEnter={onEnter} />

@@ -13,8 +13,8 @@ export function Navbar1({ onEnter = () => {} }) {
   const reduce = useReducedMotion();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-brand-border bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-6 z-50 px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 rounded-full bg-white/80 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
         <button
           onClick={onEnter}
           className="flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-brand-light"

@@ -1,37 +1,51 @@
 import Logo from '../components/Logo.jsx';
-import Icon from '../components/Icon.jsx';
-import { ROLES } from '../data/mockData.js';
 
-export default function Login({ onSelectRole }) {
+export default function Login({ onEnter }) {
+  // Simplified for reading app context
+  const readingRoles = [
+    { id: 'siswa', name: 'Siswa', desc: 'Mulai belajar dan membaca', icon: 'book' },
+    { id: 'guru', name: 'Guru', desc: 'Kelola materi dan kelas', icon: 'users' },
+  ];
+
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-page px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-[max(32px,env(safe-area-inset-top))]">
-      <div className="relative mb-6 overflow-hidden rounded-[24px] bg-cream p-5">
-        <span className="absolute right-4 top-4 h-16 w-16 rounded-full bg-amber/20" aria-hidden="true" />
-        <span className="absolute -bottom-5 -right-5 h-24 w-24 rounded-full bg-navy/10" aria-hidden="true" />
-        <Logo size={56} />
-        <h1 className="mt-4 text-3xl font-bold text-navy">TuBan</h1>
-        <p className="mt-1 text-lg font-semibold text-textPrimary">Terpadu Untuk Bantuan</p>
-        <p className="mt-2 max-w-[280px] text-sm text-textSecondary">Bantuan barang tersalur ke kebutuhan terverifikasi.</p>
+    <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-brand-surface px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-[max(32px,env(safe-area-inset-top))]">
+      <div className="relative mb-6 overflow-hidden rounded-[24px] bg-brand-light p-6 border-2 border-brand-border">
+        <div className="relative z-10">
+          <Logo size={56} />
+          <h1 className="mt-4 text-3xl font-black text-brand-text leading-tight">Baca Ramah</h1>
+          <p className="mt-1 text-lg font-bold text-brand-text opacity-90">Platform Literasi Inklusif</p>
+          <p className="mt-4 max-w-[280px] text-sm font-medium text-brand-subtle">
+            Masuk untuk mengakses perpustakaan dan materi belajar Anda.
+          </p>
+        </div>
+        {/* Abstract shape */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-bl-full"></div>
       </div>
-      <h2 className="mb-3 text-lg font-bold text-navy">Masuk sebagai</h2>
-      <div className="grid gap-3">
-        {ROLES.map((role) => (
-          <button
-            key={role.id}
-            className="flex min-h-16 items-center gap-3 rounded-[24px] border border-navyLine bg-page px-4 py-3 text-left active:scale-[0.99]"
-            onClick={() => onSelectRole(role.id)}
-          >
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-navyTint text-navy">
-              <Icon name={role.icon} size={22} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-bold text-navy">{role.name}</span>
-              <span className="block text-sm text-textSecondary">{role.desc}</span>
-            </span>
-          </button>
-        ))}
+
+      <div className="space-y-4">
+        <h2 className="text-xl font-black text-brand-text">Masuk sebagai</h2>
+        <div className="grid gap-3">
+          {readingRoles.map((role) => (
+            <button
+              key={role.id}
+              className="flex items-center gap-4 p-4 rounded-2xl border-2 border-brand-border bg-white hover:bg-brand-light transition-all active:scale-[0.98] text-left"
+              onClick={onEnter}
+            >
+              <div className="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center font-bold">
+                {role.id === 'siswa' ? 'S' : 'G'}
+              </div>
+              <div className="min-w-0 flex-1">
+                <span className="block font-black text-brand-text">{role.name}</span>
+                <span className="block text-xs font-bold text-brand-muted">{role.desc}</span>
+              </div>
+            </button>
+          ))}
+        </div>
       </div>
-      <p className="mt-auto pt-6 text-center text-[12px] text-textSecondary">Simulasi prototype, data contoh tersimpan di state lokal.</p>
+
+      <p className="mt-auto pt-8 text-center text-xs font-bold text-brand-muted opacity-60">
+        © 2024 Baca Ramah • Literasi untuk Semua
+      </p>
     </main>
   );
 }
