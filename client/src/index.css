@@ -1,1 +1,140 @@
 @import "tailwindcss";
+
+@theme {
+  --color-navy: #14284B;
+  --color-amber: #E8981D;
+  --color-amberLight: #F2A93B;
+  --color-navyTint: #E6EBF3;
+  --color-navyLine: #B9C5DA;
+  --color-lavender: #EBE8F4;
+  --color-cream: #F6EADA;
+  --color-page: #FBFAF6;
+  --color-textPrimary: #1B2A28;
+  --color-textSecondary: #55524A;
+  --color-high: #A33B0A;
+  --color-highBg: #FBE9DD;
+  --color-medium: #7A4F00;
+  --color-mediumBg: #FBF0D2;
+  --color-low: #234F85;
+  --color-lowBg: #E3ECF6;
+  --color-danger: #A33B0A;
+  --color-dangerBg: #FBE9DD;
+  --color-done: #1F6B45;
+  --color-doneBg: #E7F4EA;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --radius-card: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: #EBE8F4;
+  color: #1B2A28;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #E8981D;
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.input {
+  min-height: 48px;
+  width: 100%;
+  border: 1px solid #B9C5DA;
+  border-radius: 16px;
+  background: #FBFAF6;
+  padding: 0.65rem 0.8rem;
+  color: #1B2A28;
+  font-size: 16px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slideUp 180ms ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 160ms ease-out both;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
