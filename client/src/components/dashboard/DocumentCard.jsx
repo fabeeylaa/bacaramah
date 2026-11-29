@@ -6,6 +6,11 @@ const sourceStyles = {
   Teks: 'bg-[#E7F4EA] text-[#1F6B45]',
 };
 
+const shareBadge = {
+  aktif: { label: 'Tautan aktif', cls: 'bg-[#E7F4EA] text-[#1F6B45]' },
+  dicabut: { label: 'Tautan dicabut', cls: 'bg-[#FBE9DD] text-[#A33B0A]' },
+};
+
 export default function DocumentCard({ doc, selected, onSelect, role, onEdit, onDelete }) {
   return (
     <div className={`group relative rounded-2xl border p-4 transition-all duration-200 ease-out flex-grow ${
@@ -19,6 +24,9 @@ export default function DocumentCard({ doc, selected, onSelect, role, onEdit, on
             <div className="flex items-center gap-2">
               <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${sourceStyles[doc.source] || sourceStyles.Teks}`}>{doc.source}</span>
               <span className="text-[11px] text-neutral-400">{doc.date}</span>
+              {role === 'guru' && shareBadge[doc.shareStatus] && (
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${shareBadge[doc.shareStatus].cls}`}>{shareBadge[doc.shareStatus].label}</span>
+              )}
             </div>
             <h3 className="mt-2 truncate font-bold text-sm text-neutral-900">{doc.title}</h3>
             <p className="text-[11px] text-neutral-400">{doc.uploader}</p>

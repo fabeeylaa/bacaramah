@@ -1,6 +1,28 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import ProfileContent from './ProfileContent.jsx';
+import { useReadingProfile } from '../../context/ReadingProfileContext.jsx';
+
+function SaveStatus() {
+  const { saveState, loadError, flush } = useReadingProfile();
+  return (
+    <div className="mt-1 space-y-0.5 text-xs">
+      {loadError && (
+        <p className="text-amber-700">Pengaturan tersimpan belum bisa dimuat. Muat ulang halaman untuk mencoba lagi.</p>
+      )}
+      <p role="status" aria-live="polite" className="min-h-4">
+        {saveState === 'saving' && <span className="text-neutral-400">Menyimpan…</span>}
+        {saveState === 'saved' && <span className="text-[#1F6B45]">Tersimpan di akunmu</span>}
+        {saveState === 'error' && (
+          <span className="text-red-600">
+            Gagal menyimpan. Perubahan baru ada di perangkat ini.{' '}
+            <button type="button" onClick={() => flush()} className="font-semibold underline">Coba lagi</button>
+          </span>
+        )}
+      </p>
+    </div>
+  );
+}
 
 export default function ProfileDrawer({ open, onClose }) {
   useEffect(() => {
@@ -20,6 +42,7 @@ export default function ProfileDrawer({ open, onClose }) {
           <div>
             <h2 id="profile-title" className="font-bold text-neutral-900">Profil Baca</h2>
             <p className="text-xs text-neutral-400">Sesuaikan tampilan bacaanmu</p>
+            <SaveStatus />
           </div>
           <button onClick={onClose} aria-label="Tutup Profil Baca" className="grid h-10 w-10 place-items-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900">
             <X size={20} aria-hidden="true" />
