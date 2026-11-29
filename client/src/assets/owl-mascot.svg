@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" fill="none">
+  <!-- excitement lines -->
+  <path d="M82 34 L76 20" stroke="#F5E3C6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M100 30 L100 14" stroke="#F5E3C6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M118 34 L124 20" stroke="#F5E3C6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- owl body -->
+  <path d="M100 88 c-36 0-62 28-62 62 0 34 26 58 62 58 s62-24 62-58 c0-34-26-62-62-62z" fill="#FFFFFF"/>
+
+  <!-- ears -->
+  <path d="M56 110 L44 88 L70 96 Z" fill="#FFFFFF"/>
+  <path d="M144 110 L156 88 L130 96 Z" fill="#FFFFFF"/>
+
+  <!-- wings -->
+  <path d="M46 164 c-10 18-6 38 12 44 8 3 16-1 18-8" fill="#FFFFFF" stroke="#E8E2D4" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M154 164 c10 18 6 38-12 44-8 3-16-1-18-8" fill="#FFFFFF" stroke="#E8E2D4" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- feet -->
+  <ellipse cx="86" cy="212" rx="9" ry="6" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3"/>
+  <ellipse cx="114" cy="212" rx="9" ry="6" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3"/>
+
+  <!-- open book -->
+  <path d="M100 192 L60 182 L60 210 L100 218 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M100 192 L140 182 L140 210 L100 218 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M100 192 V218" stroke="#2B2B2B" stroke-width="3"/>
+  <path d="M70 190 L92 195" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M108 195 L130 190" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- glasses -->
+  <circle cx="80" cy="136" r="19" stroke="#2B2B2B" stroke-width="3.5"/>
+  <circle cx="120" cy="136" r="19" stroke="#2B2B2B" stroke-width="3.5"/>
+  <path d="M99 136 H101" stroke="#2B2B2B" stroke-width="3.5"/>
+  <path d="M71 138 q9 -8 18 0" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M111 138 q9 -8 18 0" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- beak -->
+  <path d="M94 154 L106 154 L100 166 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- graduation cap -->
+  <path d="M100 44 L142 60 L100 76 L58 60 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M76 68 L124 68 L120 86 L80 86 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M142 60 L147 88" stroke="#F5E3C6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="147" cy="93" r="5" fill="#F0A32E" stroke="#F5E3C6" stroke-width="3"/>
+</svg>

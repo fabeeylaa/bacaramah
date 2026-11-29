@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import Logo from '../components/Logo.jsx';
+import { motion } from 'motion/react';
+import { Eye, EyeOff, X } from 'lucide-react';
+import owl from '../assets/owl-reading.svg';
+import barChart from '../assets/bar-chart.svg';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const ROLES = [
@@ -13,6 +16,7 @@ export default function Auth({ initialMode = 'masuk', onBack, onSuccess }) {
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'siswa' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [showPass, setShowPass] = useState(false);
 
   const isRegister = mode === 'daftar';
   const set = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }));
@@ -44,143 +48,186 @@ export default function Auth({ initialMode = 'masuk', onBack, onSuccess }) {
     }
   };
 
-  const input =
-    'w-full min-h-12 rounded-2xl border border-neutral-200 bg-white px-4 text-base text-neutral-800 outline-none focus:border-neutral-900';
+  const inputStyle =
+    'w-full min-h-14 rounded-xl border border-[#E4E4E2] bg-[#F4F4F4] px-4 text-base text-[#1F2A28] outline-none transition placeholder:text-[#9A9890] focus:border-[#F5A623]';
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-[#DCE7F5] via-[#F6EFD9] to-[#FDE7D7] p-4">
-      <div className="w-full max-w-[440px] rounded-3xl bg-white p-6 shadow-[0_2px_20px_rgba(31,42,40,0.08)] sm:p-8">
-        <button
-          type="button"
-          onClick={onBack}
-          className="mb-4 min-h-11 text-sm font-semibold text-neutral-500 hover:text-neutral-900"
-        >
-          &larr; Kembali
-        </button>
+    <main className="min-h-screen bg-[#EFEFEF] p-4">
+      <div className="relative mx-auto flex min-h-[calc(100dvh-2rem)] w-full max-w-[1500px] flex-col overflow-hidden rounded-[36px] border border-black/5 bg-[#F7F6F3] px-6 py-6 shadow-[0_10px_40px_rgba(0,0,0,0.06)] md:px-10">
 
-        <div className="mb-6 flex items-center gap-3">
-          <Logo size={44} />
-          <div>
-            <h1 className="text-2xl font-black text-neutral-900">
-              {isRegister ? 'Buat akun' : 'Masuk'}
-            </h1>
-            <p className="text-sm text-neutral-500">Baca Ramah</p>
-          </div>
-        </div>
-
-        <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl bg-neutral-100 p-1">
-          {[
-            { id: 'masuk', label: 'Masuk' },
-            { id: 'daftar', label: 'Daftar' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              aria-pressed={mode === tab.id}
-              onClick={() => switchMode(tab.id)}
-              className={`min-h-11 rounded-xl text-sm font-semibold transition-colors ${
-                mode === tab.id ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <form onSubmit={submit} noValidate className="space-y-4">
-          {isRegister && (
-            <div>
-              <label htmlFor="auth-name" className="mb-1 block text-sm font-semibold text-neutral-700">
-                Nama
-              </label>
-              <input
-                id="auth-name"
-                type="text"
-                autoComplete="name"
-                value={form.name}
-                onChange={set('name')}
-                className={input}
-              />
+        {/* Top bar */}
+        <div className="relative z-10 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F5E3C6]">
+              <span
+                className="text-2xl font-black text-[#14284B]"
+                style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+              >
+                R
+              </span>
             </div>
-          )}
-
-          <div>
-            <label htmlFor="auth-email" className="mb-1 block text-sm font-semibold text-neutral-700">
-              Email
-            </label>
-            <input
-              id="auth-email"
-              type="email"
-              autoComplete="email"
-              value={form.email}
-              onChange={set('email')}
-              className={input}
-            />
+            <span className="text-xl font-black text-[#14284B] md:text-2xl">Baca Ramah</span>
           </div>
-
-          <div>
-            <label htmlFor="auth-password" className="mb-1 block text-sm font-semibold text-neutral-700">
-              Kata sandi
-            </label>
-            <input
-              id="auth-password"
-              type="password"
-              autoComplete={isRegister ? 'new-password' : 'current-password'}
-              value={form.password}
-              onChange={set('password')}
-              aria-describedby={isRegister ? 'auth-password-hint' : undefined}
-              className={input}
-            />
-            {isRegister && (
-              <p id="auth-password-hint" className="mt-1 text-xs text-neutral-500">
-                Minimal 8 karakter.
-              </p>
-            )}
-          </div>
-
-          {isRegister && (
-            <fieldset>
-              <legend className="mb-2 text-sm font-semibold text-neutral-700">Daftar sebagai</legend>
-              <div className="grid gap-2">
-                {ROLES.map((r) => (
-                  <label
-                    key={r.id}
-                    className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-2 ${
-                      form.role === r.id ? 'border-neutral-900 bg-neutral-50' : 'border-neutral-200'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="role"
-                      value={r.id}
-                      checked={form.role === r.id}
-                      onChange={set('role')}
-                      className="h-4 w-4 accent-neutral-900"
-                    />
-                    <span>
-                      <span className="block text-sm font-bold text-neutral-900">{r.name}</span>
-                      <span className="block text-xs text-neutral-500">{r.desc}</span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          )}
-
-          {error && (
-            <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
-              {error}
-            </p>
-          )}
-
           <button
-            type="submit"
-            disabled={submitting}
-            className="flex min-h-12 w-full items-center justify-center rounded-full bg-neutral-900 text-base font-semibold text-white hover:bg-neutral-800 disabled:opacity-60"
+            type="button"
+            onClick={onBack}
+            aria-label="Tutup"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F0ECE1] text-[#55524A] hover:bg-[#E8E2D4]"
           >
-            {submitting ? 'Memproses…' : isRegister ? 'Daftar' : 'Masuk'}
+            <X size={20} />
           </button>
-        </form>
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 flex flex-1 items-center justify-center py-8">
+          {/* Main Card Container that wraps everything including side illustrations */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+            className="flex w-full max-w-[900px] items-center justify-center gap-8 rounded-[48px] border border-black/10 p-8 shadow-[0_16px_48px_rgba(0,0,0,0.12)] md:p-12"
+            style={{ backgroundImage: 'linear-gradient(to bottom, #FFFFFF, #F3EFE4)' }}
+          >
+            
+            {/* Left Owl - Now part of the card flow */}
+            <img 
+              src={owl} 
+              alt="" 
+              className="hidden w-[200px] shrink-0 self-end xl:block" 
+            />
+
+            {/* Login/Register Card */}
+            <div className="w-full max-w-[480px]">
+              <h1 className="text-3xl font-black tracking-tight text-[#14284B] md:text-4xl">
+                Lets Start Learning
+              </h1>
+              <p className="mt-3 text-[#55524A]">
+                Please {isRegister ? 'sign up' : 'login'} to continue your literacy journey.
+              </p>
+
+              <form onSubmit={submit} noValidate className="mt-8 space-y-5">
+                {isRegister && (
+                  <div>
+                    <label htmlFor="auth-name" className="mb-2 block text-sm font-bold text-[#14284B]">
+                      Full Name
+                    </label>
+                    <input
+                      id="auth-name"
+                      type="text"
+                      autoComplete="name"
+                      placeholder="Nama lengkap"
+                      value={form.name}
+                      onChange={set('name')}
+                      className={inputStyle}
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label htmlFor="auth-email" className="mb-2 block text-sm font-bold text-[#14284B]">
+                    Email
+                  </label>
+                  <input
+                    id="auth-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="nama@email.com"
+                    value={form.email}
+                    onChange={set('email')}
+                    className={inputStyle}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="auth-password" className="mb-2 block text-sm font-bold text-[#14284B]">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="auth-password"
+                      type={showPass ? 'text' : 'password'}
+                      autoComplete={isRegister ? 'new-password' : 'current-password'}
+                      placeholder="••••••••"
+                      value={form.password}
+                      onChange={set('password')}
+                      className={`${inputStyle} pr-12`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPass(!showPass)}
+                      aria-label={showPass ? 'Sembunyikan password' : 'Lihat password'}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7E7C73] hover:text-[#14284B]"
+                    >
+                      {showPass ? <EyeOff size={20} /> : <Eye size={20} />}
+                    </button>
+                  </div>
+                  {isRegister && <p className="mt-1 text-xs text-[#7E7C73]">Minimal 8 karakter.</p>}
+                </div>
+
+                {isRegister && (
+                  <fieldset>
+                    <legend className="mb-2 text-sm font-bold text-[#14284B]">Daftar sebagai</legend>
+                    <div className="grid grid-cols-2 gap-3">
+                      {ROLES.map((r) => (
+                        <label
+                          key={r.id}
+                          className={`flex cursor-pointer flex-col rounded-xl border-2 p-3 transition-all ${
+                            form.role === r.id ? 'border-[#F5A623] bg-[#FFF8EE]' : 'border-[#E4E4E2] bg-white'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="radio"
+                              name="role"
+                              value={r.id}
+                              checked={form.role === r.id}
+                              onChange={set('role')}
+                              className="h-4 w-4 accent-[#F5A623]"
+                            />
+                            <span className="text-sm font-bold text-[#14284B]">{r.name}</span>
+                          </div>
+                          <span className="mt-1 text-xs text-[#55524A]">{r.desc}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+
+                {error && (
+                  <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                    {error}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="flex min-h-14 w-full items-center justify-center rounded-xl bg-[#F5A623] text-base font-bold text-white shadow-sm transition hover:bg-[#e0941f] disabled:opacity-60"
+                >
+                  {submitting ? 'Memproses…' : isRegister ? 'Sign Up' : 'Login'}
+                </button>
+              </form>
+
+              <p className="mt-6 text-center text-sm text-[#7E7C73]">
+                {isRegister ? 'Already have an account? ' : "Don't have an account? "}
+                <button
+                  type="button"
+                  onClick={() => switchMode(isRegister ? 'masuk' : 'daftar')}
+                  className="font-bold text-[#F5A623] hover:text-[#e0941f]"
+                >
+                  {isRegister ? 'Login' : 'Sign Up'}
+                </button>
+              </p>
+            </div>
+
+            {/* Right Chart - Now part of the card flow */}
+            <img 
+              src={barChart} 
+              alt="" 
+              className="hidden w-[160px] shrink-0 self-end xl:block" 
+            />
+          </motion.div>
+        </div>
       </div>
     </main>
   );

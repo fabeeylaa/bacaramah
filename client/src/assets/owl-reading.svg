@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" fill="none">
+  <!-- excitement lines -->
+  <path d="M172 38 L166 24" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M190 34 L190 18" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M208 38 L214 24" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- ground -->
+  <path d="M18 362 H282" stroke="#2B2B2B" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- left block with arrow -->
+  <rect x="28" y="252" width="88" height="110" rx="18" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3.5"/>
+  <path d="M48 344 C52 304 70 286 94 280" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M85 277 L96 279 L92 290" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- yellow block -->
+  <rect x="112" y="212" width="156" height="150" rx="20" fill="#F6DB8C" stroke="#2B2B2B" stroke-width="3.5"/>
+
+  <!-- owl body -->
+  <path d="M190 92 c-36 0-62 30-62 64 0 34 26 60 62 60 s62-26 62-60 c0-34-26-64-62-64z" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3.5"/>
+
+  <!-- ears -->
+  <path d="M146 114 L134 92 L160 100 Z" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M234 114 L246 92 L220 100 Z" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- wings -->
+  <path d="M136 168 c-10 18-6 38 12 44 8 3 16-1 18-8" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M244 168 c10 18 6 38-12 44-8 3-16-1-18-8" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- feet -->
+  <ellipse cx="176" cy="218" rx="9" ry="6" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3"/>
+  <ellipse cx="204" cy="218" rx="9" ry="6" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3"/>
+
+  <!-- open book -->
+  <path d="M190 198 L150 188 L150 216 L190 224 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M190 198 L230 188 L230 216 L190 224 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M190 198 V224" stroke="#2B2B2B" stroke-width="3"/>
+  <path d="M160 196 L182 201" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M198 201 L220 196" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- glasses -->
+  <circle cx="170" cy="140" r="19" stroke="#2B2B2B" stroke-width="3.5"/>
+  <circle cx="210" cy="140" r="19" stroke="#2B2B2B" stroke-width="3.5"/>
+  <path d="M189 140 H191" stroke="#2B2B2B" stroke-width="3.5"/>
+  <path d="M161 142 q9 -8 18 0" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M201 142 q9 -8 18 0" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- beak -->
+  <path d="M184 158 L196 158 L190 170 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- graduation cap -->
+  <path d="M190 48 L232 64 L190 80 L148 64 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M166 72 L214 72 L210 90 L170 90 Z" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M232 64 L237 92" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="237" cy="97" r="5" fill="#F0A32E" stroke="#2B2B2B" stroke-width="3"/>
+</svg>
