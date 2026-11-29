@@ -120,6 +120,18 @@ export default function Dashboard({ onExit }) {
     });
   };
 
+  // siswa menyimpan bacaan dari tautan guru ke daftarnya
+  const saveLink = async (token) => {
+    try {
+      const { document, already } = await api.post(`/shared/${encodeURIComponent(token)}/save`);
+      await loadDocs();
+      setSelectedId(document.id);
+      onNotify(already ? 'Bacaan ini sudah ada di daftarmu' : 'Bacaan disimpan ke daftarmu');
+    } catch (err) {
+      onNotify(err.message, 'error');
+    }
+  };
+
   let listContent;
   if (listState === 'loading') {
     listContent = <p role="status" className="rounded-2xl bg-white p-4 text-center text-sm text-neutral-500">Memuat dokumen…</p>;
@@ -131,7 +143,7 @@ export default function Dashboard({ onExit }) {
       </div>
     );
   } else {
-    listContent = <DocumentList documents={docs} selectedId={selectedId} onSelect={selectDoc} role={role} onDelete={deleteDoc} />;
+      listContent = <DocumentList documents={docs} selectedId={selectedId} onSelect={selectDoc} role={role} onDelete={deleteDoc} onSaveLink={saveLink} />;
   }
 
   return (
