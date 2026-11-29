@@ -53,16 +53,20 @@ function validate(body) {
   return { title, content };
 }
 
-// daftar dokumen milik user (tanpa isi penuh)
+// daftar dokumen milik user + bacaan yang disimpan dari tautan guru (tanpa isi penuh)
 router.get(
   '/',
   handle(async (req, res) => {
     const result = await pool.query(
-            `SELECT d.id, d.title, d.source, d.created_at, d.updated_at,
+      `SELECT d.id, d.title, d.source, d.created_at, d.updated_at,
               LEFT(d.content, 150) AS preview,
+              (d.user_id = $1) AS owned,
+              u.name AS author_name,
               (SELECT s.token FROM shared_links s
-               WHERE s.document_id = d.id AND s.revoked_at IS NULL) AS share_token,
+               WHERE s.document_id = d.id AND s.revoked_at IS NULL
+                 AND d.user_id = $1) AS share_token,
               CASE
+                WHEN d.user_id <> $1 THEN NULL
                 WHEN EXISTS (SELECT 1 FROM shared_links s
                              WHERE s.document_id = d.id AND s.revoked_at IS NULL) THEN 'aktif'
                 WHEN EXISTS (SELECT 1 FROM shared_links s
@@ -70,7 +74,13 @@ router.get(
                 ELSE 'belum'
               END AS share_status
        FROM documents d
+       JOIN users u ON u.id = d.user_id
        WHERE d.user_id = $1
+          OR EXISTS (SELECT 1
+                     FROM saved_documents sd
+                     JOIN shared_links s ON s.document_id = sd.document_id
+                                        AND s.revoked_at IS NULL
+                     WHERE sd.user_id = $1 AND sd.document_id = d.id)
        ORDER BY d.created_at DESC`,
       [req.user.id]
     );
@@ -153,8 +163,17 @@ router.get(
     const id = parseId(req.params.id);
     if (!id) return res.status(400).json({ message: 'ID tidak valid' });
 
-    const result = await pool.query(
-      'SELECT * FROM documents WHERE id = $1 AND user_id = $2',
+        const result = await pool.query(
+      `SELECT d.*, u.name AS author_name, (d.user_id = $2) AS owned
+       FROM documents d
+       JOIN users u ON u.id = d.user_id
+       WHERE d.id = $1
+         AND (d.user_id = $2
+              OR EXISTS (SELECT 1
+                         FROM saved_documents sd
+                         JOIN shared_links s ON s.document_id = sd.document_id
+                                            AND s.revoked_at IS NULL
+                         WHERE sd.user_id = $2 AND sd.document_id = d.id))`,
       [id, req.user.id]
     );
     if (!result.rows[0]) {
@@ -195,14 +214,21 @@ router.delete(
     const id = parseId(req.params.id);
     if (!id) return res.status(400).json({ message: 'ID tidak valid' });
 
-    const result = await pool.query(
+        const result = await pool.query(
       'DELETE FROM documents WHERE id = $1 AND user_id = $2 RETURNING id',
       [id, req.user.id]
     );
-    if (!result.rows[0]) {
+    if (result.rows[0]) return res.json({ message: 'Dokumen dihapus' });
+
+    // bukan miliknya: berarti bacaan simpanan dari tautan, cukup dihapus dari daftar
+    const removed = await pool.query(
+      'DELETE FROM saved_documents WHERE document_id = $1 AND user_id = $2 RETURNING document_id',
+      [id, req.user.id]
+    );
+    if (!removed.rows[0]) {
       return res.status(404).json({ message: 'Dokumen tidak ditemukan' });
     }
-    res.json({ message: 'Dokumen dihapus' });
+    res.json({ message: 'Dihapus dari daftar bacaan' });
   })
 );
 
