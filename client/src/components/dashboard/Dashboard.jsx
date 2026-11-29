@@ -9,6 +9,8 @@ import ReaderPanel from './ReaderPanel.jsx';
 import WidgetColumn from './WidgetColumn.jsx';
 import ProfileDrawer from './ProfileDrawer.jsx';
 import UploadDialog from './UploadDialog.jsx';
+import HelpDialog from './HelpDialog.jsx';
+import { NAV_ITEMS } from '../../data/navigation.js';
 import Toast from '../Toast.jsx';
 import CalibrationDialog from '../CalibrationDialog.jsx';
 import { useReadingProfile } from '../../context/ReadingProfileContext.jsx';
@@ -22,7 +24,8 @@ export default function Dashboard({ onExit }) {
   const [listState, setListState] = useState('loading'); // loading | ready | error
   const [listError, setListError] = useState('');
   const [selectedId, setSelectedId] = useState(null);
-  const [activeNav, setActiveNav] = useState('beranda');
+  const [activeNav, setActiveNav] = useState('dokumen');
+  const [helpOpen, setHelpOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [mobileReader, setMobileReader] = useState(false);
@@ -81,9 +84,23 @@ export default function Dashboard({ onExit }) {
   }, []);
 
   const handleNavSelect = (id) => {
-    if (id === 'profil') { setProfileOpen(true); return; }
+    if (id === 'tampilan') { setProfileOpen(true); return; }
+    if (id === 'kalibrasi') { setCalibrating(true); return; }
+    if (id === 'bantuan') { setHelpOpen(true); return; }
     setActiveNav(id);
+    setMobileReader(false);
   };
+
+  // menu samping memfilter daftar: Dibagikan (guru) / Dari Guru (siswa)
+  const visibleDocs =
+    activeNav === 'dibagikan' ? docs.filter((d) => d.shareStatus === 'aktif')
+    : activeNav === 'dari-guru' ? docs.filter((d) => d.owned === false)
+    : docs;
+  const emptyText =
+    activeNav === 'dibagikan' ? 'Belum ada bacaan dengan tautan aktif.'
+    : activeNav === 'dari-guru' ? 'Belum ada bacaan dari guru. Tempel tautan dari gurumu di atas.'
+    : undefined;
+  const sectionLabel = NAV_ITEMS.find((i) => i.id === activeNav)?.label || 'Dokumen';
 
   const selectDoc = (id) => { setSelectedId(id); setMobileReader(true); };
 
@@ -143,15 +160,15 @@ export default function Dashboard({ onExit }) {
       </div>
     );
   } else {
-      listContent = <DocumentList documents={docs} selectedId={selectedId} onSelect={selectDoc} role={role} onDelete={deleteDoc} onSaveLink={saveLink} />;
+      listContent = <DocumentList documents={visibleDocs} allDocuments={docs} emptyText={emptyText} selectedId={selectedId} onSelect={selectDoc} role={role} onDelete={deleteDoc} onSaveLink={saveLink} />;
   }
 
   return (
     <div className="flex min-h-dvh flex-col bg-gradient-to-br from-[#DCE7F5] via-[#F6EFD9] to-[#FDE7D7] p-3 sm:p-4 lg:h-dvh lg:overflow-hidden lg:p-6">
       <div className="mx-auto flex w-full max-w-[1600px] flex-1 gap-4 lg:min-h-0">
-        <Sidebar active={activeNav} onSelect={handleNavSelect} />
+        <Sidebar active={activeNav} onSelect={handleNavSelect} role={role} />
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:min-h-0">
-          <TopBar role={role} name={user.name} onUpload={()=>setUploadOpen(true)} onOpenProfile={()=>setProfileOpen(true)} onExit={onExit} />
+          <TopBar role={role} name={user.name} email={user.email} section={sectionLabel} onUpload={()=>setUploadOpen(true)} onExit={onExit} />
           {role === 'siswa' && isNew && !calibrationDismissed && (
             <section aria-label="Kalibrasi Nyaman" className="flex flex-wrap items-center gap-3 rounded-3xl bg-white px-5 py-4 shadow-[0_2px_20px_rgba(31,42,40,0.06)]">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#FFF8EE] text-[#E8981D]"><Sparkles size={18} aria-hidden="true" /></span>
@@ -177,12 +194,8 @@ export default function Dashboard({ onExit }) {
         </div>
       </div>
       <ProfileDrawer open={profileOpen} onClose={()=>setProfileOpen(false)} />
+      <HelpDialog open={helpOpen} role={role} onClose={() => setHelpOpen(false)} />
       <UploadDialog open={uploadOpen} onClose={()=>setUploadOpen(false)} onUpload={addDoc} onImported={addImportedDoc} />
-      <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-around border-t border-neutral-200 bg-white/90 backdrop-blur px-2 py-2 md:hidden" aria-label="Navigasi bawah">
-        <button onClick={()=>setMobileReader(false)} className="flex flex-col items-center gap-0.5 text-neutral-500 text-[10px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-neutral-100">🏠</span>Beranda</button>
-        <button onClick={()=>setMobileReader(false)} className="flex flex-col items-center gap-0.5 text-neutral-500 text-[10px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-neutral-100">📄</span>Dokumen</button>
-        <button onClick={()=>setProfileOpen(true)} className="flex flex-col items-center gap-0.5 text-neutral-500 text-[10px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-neutral-100">⚙️</span>Profil</button>
-      </nav>
       <CalibrationDialog open={calibrating} profile={profile} onApply={update} onClose={() => { setCalibrating(false); setCalibrationDismissed(true); }} />
       <Toast toast={toast} />
     </div>
