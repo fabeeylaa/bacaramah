@@ -16,7 +16,7 @@ export function Navbar1({ onEnter = () => {} }) {
     <header className="sticky top-6 z-50 px-4">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 rounded-full bg-white/80 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
         <button
-          onClick={onEnter}
+          onClick={() => onEnter('daftar')}
           className="flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-brand-light"
           aria-label="Beranda Baca Ramah"
         >
@@ -37,11 +37,11 @@ export function Navbar1({ onEnter = () => {} }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button className="hidden h-10 min-h-[40px] items-center justify-center rounded-lg border border-brand-border bg-white px-4 font-heading text-sm font-semibold text-brand-text transition-colors hover:bg-brand-light hover:text-brand-dark sm:flex">
+          <button onClick={() => onEnter('masuk')} className="hidden h-10 min-h-[40px] items-center justify-center rounded-lg border border-brand-border bg-white px-4 font-heading text-sm font-semibold text-brand-text transition-colors hover:bg-brand-light hover:text-brand-dark sm:flex">
             Masuk
           </button>
           <button
-            onClick={onEnter}
+            onClick={() => onEnter('daftar')}
             className="hidden h-11 min-h-[44px] items-center justify-center rounded-lg bg-brand px-5 font-heading text-sm font-bold text-white transition-colors hover:bg-brand-dark md:flex"
           >
             Daftar Akun
@@ -78,7 +78,7 @@ export function Navbar1({ onEnter = () => {} }) {
                 </a>
               ))}
               <button
-                onClick={onEnter}
+                onClick={() => onEnter('daftar')}
                 className="mt-2 h-11 w-full rounded-lg bg-brand font-heading text-sm font-bold text-white transition-colors hover:bg-brand-dark"
               >
                 Daftar Akun
