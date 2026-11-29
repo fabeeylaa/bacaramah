@@ -3,7 +3,7 @@ import { useState } from 'react';
 import DocumentCard from './DocumentCard.jsx';
 import PasteLinkBox from './PasteLinkBox.jsx'; 
 
-export default function DocumentList({ documents, selectedId, onSelect, role, onDelete }) {
+export default function DocumentList({ documents, selectedId, onSelect, role, onDelete, onSaveLink }) {
   const [query, setQuery] = useState('');
   const filtered = documents.filter(d => d.title.toLowerCase().includes(query.toLowerCase()));
   
@@ -17,7 +17,7 @@ export default function DocumentList({ documents, selectedId, onSelect, role, on
       )}
       {/* TAMBAHAN 2: kolom tempel tautan, hanya untuk siswa */}
       {role === 'siswa' && (
-        <PasteLinkBox onSubmit={(token) => window.location.assign(`/b/${token}`)} />
+        <PasteLinkBox onSubmit={onSaveLink} />
       )}
       <div className="relative">
         <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" aria-hidden="true" />
@@ -28,7 +28,7 @@ export default function DocumentList({ documents, selectedId, onSelect, role, on
       <div className="flex flex-col gap-3 overflow-y-auto pr-1 flex-1">
         {documents.length === 0 && (
           <p className="rounded-2xl bg-white p-4 text-center text-sm text-neutral-500">
-            {role === 'guru' ? 'Belum ada dokumen. Klik “Unggah Dokumen” untuk menambah.' : 'Belum ada dokumen.'}
+            {role === 'guru' ? 'Belum ada dokumen. Klik “Unggah Dokumen” untuk menambah.' : 'Belum ada bacaan. Tempel tautan dari gurumu di atas.'}
           </p>
         )}
         {documents.length > 0 && filtered.length === 0 && (
