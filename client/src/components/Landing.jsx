@@ -3,6 +3,7 @@ import Hero from './Hero.jsx';
 import Features from './Features.jsx';
 import UserRoles from './UserRoles.jsx';
 import Footer from './Footer.jsx';
+import Aksesibilitas from './Aksesibilitas.jsx';
 
 export default function Landing({ onEnter }) {
   return (
@@ -11,7 +12,8 @@ export default function Landing({ onEnter }) {
       <main className="flex-1">
         <Hero onEnter={onEnter} />
         <Features />
-        <UserRoles />
+        <UserRoles onEnter={onEnter} />
+        <Aksesibilitas />
       </main>
       <Footer />
     </div>
