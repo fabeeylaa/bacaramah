@@ -4,7 +4,11 @@ import { FONT_OPTIONS, THEME_OPTIONS } from '../../context/profileTokens.js';
 
 export default function ProfileContent() {
   const { profile, update, reset } = useReadingProfile();
+  return <ProfileControls profile={profile} update={update} reset={reset} />;
+}
 
+// Dipisah supaya halaman tautan publik (tanpa login) bisa memakainya dengan state lokal.
+export function ProfileControls({ profile, update, reset }) {
   return (
     <div className="space-y-8">
       <div>

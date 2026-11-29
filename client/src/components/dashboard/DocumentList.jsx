@@ -11,7 +11,7 @@ export default function DocumentList({ documents, selectedId, onSelect, role, on
       {role === 'guru' && (
         <div className="grid grid-cols-2 gap-2">
           <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Total Dokumen</p><p className="font-bold">{documents.length}</p></div>
-          <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Tautan aktif</p><p className="font-bold">2</p></div>
+          <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Tautan aktif</p><p className="font-bold">{documents.filter(d => d.shareStatus === 'aktif').length}</p></div>
         </div>
       )}
       <div className="relative">
@@ -21,6 +21,14 @@ export default function DocumentList({ documents, selectedId, onSelect, role, on
           value={query} onChange={(e)=>setQuery(e.target.value)} />
       </div>
       <div className="flex flex-col gap-3 overflow-y-auto pr-1 flex-1">
+        {documents.length === 0 && (
+          <p className="rounded-2xl bg-white p-4 text-center text-sm text-neutral-500">
+            {role === 'guru' ? 'Belum ada dokumen. Klik “Unggah Dokumen” untuk menambah.' : 'Belum ada dokumen.'}
+          </p>
+        )}
+        {documents.length > 0 && filtered.length === 0 && (
+          <p className="p-4 text-center text-sm text-neutral-500">Tidak ada dokumen yang cocok.</p>
+        )}
         {filtered.map(doc => <DocumentCard key={doc.id} doc={doc} selected={selectedId===doc.id} onSelect={()=>onSelect(doc.id)} role={role} onDelete={()=>onDelete(doc.id)} />)}
       </div>
     </section>
