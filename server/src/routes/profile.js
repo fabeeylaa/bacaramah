@@ -6,7 +6,7 @@ const router = Router();
 router.use(requireAuth);
 
 const DEFAULTS = {
-  font_family: 'sans',
+  font_family: 'lexend',
   font_size: 18,
   line_height: 1.6,
   letter_spacing: 0,
@@ -18,7 +18,10 @@ const DEFAULTS = {
 };
 
 const RULES = {
-  font_family: { type: 'enum', values: ['sans', 'serif', 'mono', 'dyslexic'] },
+  font_family: {
+    type: 'enum',
+    values: ['lexend', 'atkinson', 'opendyslexic', 'sans', 'serif', 'mono', 'dyslexic'],
+  },
   font_size: { type: 'int', min: 14, max: 40 },
   line_height: { type: 'num', min: 1.2, max: 2.5 },
   letter_spacing: { type: 'num', min: 0, max: 0.3 },
