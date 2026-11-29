@@ -22,7 +22,7 @@ export default function ProfileContent() {
       <div>
         <h3 className="mb-3 font-bold text-sm text-neutral-900">Pengaturan Teks</h3>
         <Slider label="Ukuran Huruf" value={profile.fontSize} min={14} max={40} step={1} unit="px" onChange={(v)=>update({fontSize:v})} />
-        <Slider label="Spasi Huruf" value={profile.letterSpacing} min={0} max={5} step={0.5} unit="px" onChange={(v)=>update({letterSpacing:v})} />
+        <Slider label="Spasi Huruf" value={profile.letterSpacing} min={0} max={0.3} step={0.01} unit="em" onChange={(v)=>update({letterSpacing:v})} />
         <Slider label="Tinggi Baris" value={profile.lineHeight} min={1.2} max={2.4} step={0.1} unit="x" onChange={(v)=>update({lineHeight:v})} />
         <Slider label="Lebar Kolom" value={profile.columnWidth} min={30} max={100} step={1} unit="%" onChange={(v)=>update({columnWidth:v})} />
       </div>

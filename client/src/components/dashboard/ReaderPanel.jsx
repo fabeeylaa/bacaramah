@@ -34,7 +34,7 @@ export default function ReaderPanel({ doc, onClose }) {
       </div>
 
       <div className="flex-1 overflow-y-auto p-8" style={{ backgroundColor: theme.bg }}>
-        <article className="mx-auto" style={{ fontFamily: font.stack, fontSize: `${profile.fontSize}px`, lineHeight: profile.lineHeight, letterSpacing: `${profile.letterSpacing}px`, maxWidth: `${profile.columnWidth}%`, color: theme.fg }}>
+        <article className="mx-auto" style={{ fontFamily: font.stack, fontSize: `${profile.fontSize}px`, lineHeight: profile.lineHeight, letterSpacing: `${profile.letterSpacing}em`, maxWidth: `${profile.columnWidth}%`, color: theme.fg }}>
           {doc.paragraphs.map((para, i) => (
             <p key={i} tabIndex={0}
               onMouseEnter={() => setActiveLine(i)}

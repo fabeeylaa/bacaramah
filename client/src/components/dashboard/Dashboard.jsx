@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { initialDocuments } from '../../data/documents.js';
+import { fromServerDocument } from '../../lib/documents.js';
 import Sidebar from './Sidebar.jsx';
 import TopBar from './TopBar.jsx';
 import DocumentList from './DocumentList.jsx';
@@ -26,8 +27,15 @@ export default function Dashboard({ onExit }) {
 
   const selectDoc = (id) => { setSelectedId(id); setMobileReader(true); };
 
+  const insertDoc = (doc) => {
+    setDocs(prev => [doc, ...prev]);
+    setSelectedId(doc.id);
+    setMobileReader(true);
+  };
+
+  // tempel teks: masih lokal, belum dikirim ke server
   const addDoc = ({ title, source, paragraphs }) => {
-    const doc = {
+    insertDoc({
       id: `d${Date.now()}`,
       title,
       uploader: 'Anda',
@@ -36,11 +44,11 @@ export default function Dashboard({ onExit }) {
       progress: 0,
       excerpt: paragraphs[0].slice(0, 150),
       paragraphs,
-    };
-    setDocs(prev => [doc, ...prev]);
-    setSelectedId(doc.id);
-    setMobileReader(true);
+    });
   };
+
+  // hasil POST /documents/import
+  const addImportedDoc = (serverDoc) => insertDoc(fromServerDocument(serverDoc));
 
   const deleteDoc = (id) => {
     setDocs(prev => {
@@ -70,7 +78,7 @@ export default function Dashboard({ onExit }) {
         </div>
       </div>
       <ProfileDrawer open={profileOpen} onClose={()=>setProfileOpen(false)} />
-      <UploadDialog open={uploadOpen} onClose={()=>setUploadOpen(false)} onUpload={addDoc} />
+      <UploadDialog open={uploadOpen} onClose={()=>setUploadOpen(false)} onUpload={addDoc} onImported={addImportedDoc} />
       <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-around border-t border-neutral-200 bg-white/90 backdrop-blur px-2 py-2 md:hidden" aria-label="Navigasi bawah">
         <button onClick={()=>setMobileReader(false)} className="flex flex-col items-center gap-0.5 text-neutral-500 text-[10px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-neutral-100">🏠</span>Beranda</button>
         <button onClick={()=>setMobileReader(false)} className="flex flex-col items-center gap-0.5 text-neutral-500 text-[10px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-neutral-100">📄</span>Dokumen</button>
