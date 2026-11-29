@@ -10,9 +10,13 @@ import WidgetColumn from './WidgetColumn.jsx';
 import ProfileDrawer from './ProfileDrawer.jsx';
 import UploadDialog from './UploadDialog.jsx';
 import Toast from '../Toast.jsx';
+import CalibrationDialog from '../CalibrationDialog.jsx';
+import { useReadingProfile } from '../../context/ReadingProfileContext.jsx';
+import { Sparkles } from 'lucide-react';
 
 export default function Dashboard({ onExit }) {
   const { user } = useAuth();
+  const { profile, update, isNew } = useReadingProfile();
   const role = user.role;
   const [docs, setDocs] = useState([]);
   const [listState, setListState] = useState('loading'); // loading | ready | error
@@ -22,6 +26,8 @@ export default function Dashboard({ onExit }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [mobileReader, setMobileReader] = useState(false);
+  const [calibrating, setCalibrating] = useState(false);
+  const [calibrationDismissed, setCalibrationDismissed] = useState(false);
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(null);
 
@@ -134,6 +140,17 @@ export default function Dashboard({ onExit }) {
         <Sidebar active={activeNav} onSelect={handleNavSelect} />
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:min-h-0">
           <TopBar role={role} name={user.name} onUpload={()=>setUploadOpen(true)} onOpenProfile={()=>setProfileOpen(true)} onExit={onExit} />
+          {role === 'siswa' && isNew && !calibrationDismissed && (
+            <section aria-label="Kalibrasi Nyaman" className="flex flex-wrap items-center gap-3 rounded-3xl bg-white px-5 py-4 shadow-[0_2px_20px_rgba(31,42,40,0.06)]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#FFF8EE] text-[#E8981D]"><Sparkles size={18} aria-hidden="true" /></span>
+              <div className="min-w-0 flex-1">
+                <p className="font-bold text-sm text-neutral-900">Cari tampilan yang paling nyaman buatmu</p>
+                <p className="text-xs text-neutral-500">Pilih satu dari dua tampilan, kurang dari 8 kali. Cukup sekali, hasilnya dipakai di semua bacaan.</p>
+              </div>
+              <button onClick={() => setCalibrating(true)} className="min-h-11 rounded-full bg-neutral-900 px-5 text-sm font-semibold text-white hover:bg-neutral-800">Mulai</button>
+              <button onClick={() => setCalibrationDismissed(true)} className="min-h-11 rounded-full px-4 text-sm font-semibold text-neutral-500 hover:text-neutral-900">Nanti saja</button>
+            </section>
+          )}
           <div className="grid flex-1 grid-cols-1 gap-4 md:grid-cols-[minmax(260px,320px)_1fr] lg:min-h-0 lg:grid-cols-[320px_1fr_320px]">
             <div className={`${mobileReader ? 'hidden' : 'block'} lg:block min-h-0`}>
               {listContent}
@@ -154,6 +171,7 @@ export default function Dashboard({ onExit }) {
         <button onClick={()=>setMobileReader(false)} className="flex flex-col items-center gap-0.5 text-neutral-500 text-[10px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-neutral-100">📄</span>Dokumen</button>
         <button onClick={()=>setProfileOpen(true)} className="flex flex-col items-center gap-0.5 text-neutral-500 text-[10px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-neutral-100">⚙️</span>Profil</button>
       </nav>
+      <CalibrationDialog open={calibrating} profile={profile} onApply={update} onClose={() => { setCalibrating(false); setCalibrationDismissed(true); }} />
       <Toast toast={toast} />
     </div>
   );

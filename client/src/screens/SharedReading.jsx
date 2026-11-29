@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Settings, X } from 'lucide-react';
 import { api } from '../lib/api.js';
+import { fromApiProfile } from '../lib/profileApi.js';
 import { formatDate, toParagraphs } from '../lib/documentsApi.js';
 import Logo from '../components/Logo.jsx';
 import ReadingArticle, { getTheme } from '../components/ReadingArticle.jsx';
+import SpeechBar from '../components/SpeechBar.jsx';
+import { useSpeech } from '../lib/useSpeech.js';
 import { ProfileControls } from '../components/dashboard/ProfileContent.jsx';
 
 const DEFAULT_PROFILE = {
@@ -18,6 +21,7 @@ const DEFAULT_PROFILE = {
   ttsSpeed: 1,
 };
 const STORAGE_KEY = 'bacaramah.publicProfile';
+const NO_TEXT = [];
 
 function loadProfile() {
   try {
@@ -34,6 +38,7 @@ export default function SharedReading({ token }) {
   const [state, setState] = useState({ status: 'loading' });
   const [profile, setProfile] = useState(loadProfile);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [fromAccount, setFromAccount] = useState(false);
 
   const load = useCallback(() => {
     let active = true;
@@ -54,6 +59,25 @@ export default function SharedReading({ token }) {
 
   useEffect(() => load(), [load]);
 
+  // Siswa yang sedang login membaca dengan profil akunnya (PRD F8). Tanpa login atau
+  // tanpa profil tersimpan, dipakai pengaturan di browser ini.
+  useEffect(() => {
+    let active = true;
+    api
+      .get('/profile')
+      .then((data) => {
+        if (!active || !data.saved) return;
+        setProfile({ ...DEFAULT_PROFILE, ...fromApiProfile(data.profile) });
+        setFromAccount(true);
+      })
+      .catch(() => {
+        // belum login atau server tidak terjangkau: tetap pakai pengaturan lokal
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   useEffect(() => {
     // tautan pribadi: jangan diindeks mesin pencari
     const meta = document.createElement('meta');
@@ -68,12 +92,13 @@ export default function SharedReading({ token }) {
   }, [state]);
 
   useEffect(() => {
+    if (fromAccount) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
     } catch {
       // penyimpanan browser bisa diblokir: pengaturan tetap jalan selama halaman terbuka
     }
-  }, [profile]);
+  }, [profile, fromAccount]);
 
   useEffect(() => {
     if (!panelOpen) return;
@@ -85,6 +110,7 @@ export default function SharedReading({ token }) {
   const update = (patch) => setProfile((prev) => ({ ...prev, ...patch }));
   const reset = () => setProfile(DEFAULT_PROFILE);
   const theme = getTheme(profile);
+  const speech = useSpeech(state.status === 'ready' ? state.paragraphs : NO_TEXT, profile.ttsSpeed);
 
   let body;
   if (state.status === 'loading') {
@@ -109,8 +135,9 @@ export default function SharedReading({ token }) {
         <header className="mx-auto mb-8 max-w-[720px]">
           <h1 className="text-2xl font-bold sm:text-3xl">{state.doc.title}</h1>
           <p className="mt-1 text-sm opacity-70">Dibagikan oleh {state.doc.author_name} • {formatDate(state.doc.created_at)}</p>
+          <div className="text-neutral-900"><SpeechBar speech={speech} rate={profile.ttsSpeed} /></div>
         </header>
-        <ReadingArticle paragraphs={state.paragraphs} profile={{ ...profile, columnWidth: Math.min(profile.columnWidth, 100) }} />
+        <ReadingArticle paragraphs={state.paragraphs} profile={profile} speakingIndex={speech.activeIndex} speakingWord={speech.activeWord} />
       </>
     );
   }
@@ -135,7 +162,7 @@ export default function SharedReading({ token }) {
             <header className="flex items-center justify-between border-b border-neutral-100 p-5">
               <div>
                 <h2 id="atur-title" className="font-bold">Tampilan Bacaan</h2>
-                <p className="text-xs text-neutral-400">Disimpan di browser ini</p>
+                <p className="text-xs text-neutral-400">{fromAccount ? 'Memakai profil bacamu. Perubahan di sini hanya untuk halaman ini.' : 'Disimpan di browser ini'}</p>
               </div>
               <button onClick={() => setPanelOpen(false)} aria-label="Tutup" className="grid h-10 w-10 place-items-center rounded-full text-neutral-500 hover:bg-neutral-100">
                 <X size={20} aria-hidden="true" />

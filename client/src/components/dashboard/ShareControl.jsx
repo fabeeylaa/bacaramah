@@ -65,7 +65,7 @@ export default function ShareControl({ doc, onChange, onNotify }) {
           <button
             onClick={create}
             disabled={busy}
-            className="ml-auto flex items-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-neutral-800 disabled:opacity-50"
+            className="ml-auto flex min-h-11 items-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-neutral-800 disabled:opacity-50"
           >
             <Link2 size={14} aria-hidden="true" />
             {busy ? 'Membuat…' : status === 'dicabut' ? 'Buat tautan baru' : 'Buat tautan'}
@@ -75,14 +75,14 @@ export default function ShareControl({ doc, onChange, onNotify }) {
           <div className="ml-auto flex gap-2">
             <button
               onClick={copy}
-              className="flex items-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-neutral-800"
+              className="flex min-h-11 items-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-neutral-800"
             >
               {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
               {copied ? 'Tersalin' : 'Salin tautan'}
             </button>
             <button
               onClick={() => setConfirmRevoke(true)}
-              className="flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-600 hover:text-[#A33B0A]"
+              className="flex min-h-11 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-600 hover:text-[#A33B0A]"
             >
               <Link2Off size={14} aria-hidden="true" /> Cabut
             </button>
@@ -103,10 +103,10 @@ export default function ShareControl({ doc, onChange, onNotify }) {
       {confirmRevoke && (
         <div role="alertdialog" aria-label="Konfirmasi cabut tautan" className="mt-2 flex flex-wrap items-center gap-2 text-xs text-neutral-700">
           <span>Siswa yang membuka tautan ini tidak akan bisa membaca lagi. Lanjut?</span>
-          <button onClick={revoke} disabled={busy} className="rounded-full bg-[#A33B0A] px-3 py-1.5 font-semibold text-white disabled:opacity-50">
+          <button onClick={revoke} disabled={busy} className="min-h-11 rounded-full bg-[#A33B0A] px-4 py-1.5 font-semibold text-white disabled:opacity-50">
             {busy ? 'Mencabut…' : 'Ya, cabut'}
           </button>
-          <button onClick={() => setConfirmRevoke(false)} disabled={busy} className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 font-semibold text-neutral-600">
+          <button onClick={() => setConfirmRevoke(false)} disabled={busy} className="min-h-11 rounded-full border border-neutral-200 bg-white px-4 py-1.5 font-semibold text-neutral-600">
             Batal
           </button>
         </div>

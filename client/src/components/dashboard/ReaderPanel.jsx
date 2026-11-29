@@ -2,10 +2,15 @@ import { Paperclip } from 'lucide-react';
 import { useReadingProfile } from '../../context/ReadingProfileContext.jsx';
 import ReadingArticle, { getTheme } from '../ReadingArticle.jsx';
 import ShareControl from './ShareControl.jsx';
+import SpeechBar from '../SpeechBar.jsx';
+import { useSpeech } from '../../lib/useSpeech.js';
+
+const NO_TEXT = [];
 
 export default function ReaderPanel({ doc, role, onClose, onShareChange, onNotify }) {
   const { profile } = useReadingProfile();
   const theme = getTheme(profile);
+  const speech = useSpeech(doc?.paragraphs ?? NO_TEXT, profile.ttsSpeed);
 
   if (!doc) {
     return (
@@ -24,6 +29,7 @@ export default function ReaderPanel({ doc, role, onClose, onShareChange, onNotif
         {role === 'guru' && (
           <ShareControl doc={doc} onChange={onShareChange} onNotify={onNotify} />
         )}
+        {doc.paragraphs && <SpeechBar speech={speech} rate={profile.ttsSpeed} />}
       </div>
 
       <div className="flex-1 overflow-y-auto p-8" style={{ backgroundColor: theme.bg }}>
@@ -32,7 +38,7 @@ export default function ReaderPanel({ doc, role, onClose, onShareChange, onNotif
         ) : !doc.paragraphs ? (
           <p role="status" className="text-center text-sm text-neutral-500">Memuat bacaan…</p>
         ) : (
-          <ReadingArticle paragraphs={doc.paragraphs} profile={profile}>
+          <ReadingArticle paragraphs={doc.paragraphs} profile={profile} speakingIndex={speech.activeIndex} speakingWord={speech.activeWord}>
             <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs text-neutral-500">
               <Paperclip size={14} /> Dokumen Pendukung
             </div>

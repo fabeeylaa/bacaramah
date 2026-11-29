@@ -1,4 +1,6 @@
-import { RotateCcw } from 'lucide-react';
+import { useState } from 'react';
+import { RotateCcw, Sparkles } from 'lucide-react';
+import CalibrationDialog from '../CalibrationDialog.jsx';
 import { useReadingProfile } from '../../context/ReadingProfileContext.jsx';
 import { FONT_OPTIONS, THEME_OPTIONS } from '../../context/profileTokens.js';
 
@@ -9,8 +11,19 @@ export default function ProfileContent() {
 
 // Dipisah supaya halaman tautan publik (tanpa login) bisa memakainya dengan state lokal.
 export function ProfileControls({ profile, update, reset }) {
+  const [calibrating, setCalibrating] = useState(false);
+
   return (
     <div className="space-y-8">
+      <div className="rounded-2xl bg-[#FFF8EE] p-4">
+        <h3 className="font-bold text-sm text-neutral-900">Kalibrasi Nyaman</h3>
+        <p className="mt-1 text-xs text-neutral-600">Bandingkan dua tampilan satu per satu, lalu terapkan hasilnya ke profil bacamu.</p>
+        <button onClick={() => setCalibrating(true)} className="mt-3 flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800">
+          <Sparkles size={14} aria-hidden="true" /> Mulai kalibrasi
+        </button>
+      </div>
+      <CalibrationDialog open={calibrating} profile={profile} onApply={update} onClose={() => setCalibrating(false)} />
+
       <div>
         <h3 className="mb-3 font-bold text-sm text-neutral-900">Jenis Huruf</h3>
         <div className="grid grid-cols-2 gap-2">

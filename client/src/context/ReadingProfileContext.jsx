@@ -23,6 +23,8 @@ export function ReadingProfileProvider({ children }) {
   const [profile, setProfile] = useState(DEFAULT_PROFILE);
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  // true kalau server memastikan user ini belum pernah menyimpan profil (PRD: tawarkan Kalibrasi Nyaman)
+  const [isNew, setIsNew] = useState(false);
   // 'idle' | 'saving' | 'saved' | 'error'
   const [saveState, setSaveState] = useState('idle');
 
@@ -48,6 +50,7 @@ export function ReadingProfileProvider({ children }) {
           // belum pernah disimpan: pakai bawaan client, dan simpan pertama
           // kali harus mengirim semua field (nilai bawaan server berbeda)
           firstSaveRef.current = true;
+          setIsNew(true);
         }
       })
       .catch(() => {
@@ -99,6 +102,7 @@ export function ReadingProfileProvider({ children }) {
   const update = useCallback(
     (patch) => {
       setProfile((prev) => ({ ...prev, ...patch }));
+      setIsNew(false);
       profileRef.current = { ...profileRef.current, ...patch };
       pendingRef.current = { ...pendingRef.current, ...patch };
       setSaveState('saving');
@@ -111,8 +115,8 @@ export function ReadingProfileProvider({ children }) {
   const reset = useCallback(() => update(DEFAULT_PROFILE), [update]);
 
   const value = useMemo(
-    () => ({ profile, update, reset, flush, saveState, loadError }),
-    [profile, update, reset, flush, saveState, loadError]
+    () => ({ profile, update, reset, flush, saveState, loadError, isNew }),
+    [profile, update, reset, flush, saveState, loadError, isNew]
   );
 
   if (!loaded) {
