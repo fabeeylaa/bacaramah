@@ -1,6 +1,6 @@
-export default function UserRoles() {
+export default function UserRoles({ onEnter = () => {} }) {
   return (
-    <section id="peran" className="py-20">
+    <section id="peran" className="scroll-mt-28 py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-brand-text mb-3 leading-tight">
@@ -33,7 +33,7 @@ export default function UserRoles() {
               </li>
             </ul>
 
-            <button className="inline-flex min-h-[44px] items-center px-6 rounded-lg bg-white text-brand font-heading font-bold text-sm hover:bg-brand-light transition-colors">
+            <button onClick={() => onEnter('daftar')} className="inline-flex min-h-[44px] items-center px-6 rounded-lg bg-white text-brand font-heading font-bold text-sm hover:bg-brand-light transition-colors">
               Mulai Belajar
             </button>
           </div>
@@ -59,7 +59,7 @@ export default function UserRoles() {
               </li>
             </ul>
 
-            <button className="mt-auto inline-flex min-h-[44px] items-center justify-center px-6 rounded-lg border border-brand-border bg-brand-surface text-brand-text font-heading font-bold text-sm hover:bg-brand-light hover:text-brand-dark transition-colors">
+            <button onClick={() => onEnter('daftar')} className="mt-auto inline-flex min-h-[44px] items-center justify-center px-6 rounded-lg border border-brand-border bg-brand-surface text-brand-text font-heading font-bold text-sm hover:bg-brand-light hover:text-brand-dark transition-colors">
               Kelola Kelas
             </button>
           </div>

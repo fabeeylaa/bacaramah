@@ -73,7 +73,7 @@ export default function Hero({ onEnter }) {
           </motion.p>
           <div className="flex gap-4">
             <button
-              onClick={onEnter}
+              onClick={() => onEnter('daftar')}
               className="px-8 py-4 rounded-full bg-neutral-900 text-white font-semibold hover:bg-neutral-800 transition-all shadow-lg"
             >
               Mulai Membaca

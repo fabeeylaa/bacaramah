@@ -9,6 +9,7 @@ export default function LenisProvider({ children }) {
       smoothWheel: true,
       wheelMultiplier: 1,
       smoothTouch: false,
+      anchors: { offset: -110 }
     });
 
     function raf(time) {

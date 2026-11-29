@@ -16,7 +16,7 @@ export function Navbar1({ onEnter = () => {} }) {
     <header className="sticky top-6 z-50 px-4">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 rounded-full bg-white/80 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
         <button
-          onClick={() => onEnter('daftar')}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-brand-light"
           aria-label="Beranda Baca Ramah"
         >
