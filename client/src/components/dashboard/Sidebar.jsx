@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { NAV_ITEMS } from '../../data/navigation.js';
 import Logo from '../Logo.jsx';
 
-export default function Sidebar({ active, onSelect }) {
+export default function Sidebar({ active, onSelect, role }) {
+  const items = NAV_ITEMS.filter((i) => !i.roles || i.roles.includes(role));
   return (
     <>
       {/* Desktop: bar vertikal (in-flow, di samping konten) */}
@@ -15,19 +16,10 @@ export default function Sidebar({ active, onSelect }) {
         </div>
 
         <nav className="flex-1 flex flex-col items-center gap-4 px-2 py-4">
-          {NAV_ITEMS.map((item) => (
+          {items.map((item) => (
             <NavItem key={item.id} item={item} active={active === item.id} onSelect={onSelect} />
           ))}
         </nav>
-
-        <div className="mb-8 flex items-center justify-center w-full">
-          <div
-            className="h-10 w-10 rounded-full bg-[#E8981D] flex items-center justify-center text-white text-xs font-bold shadow-sm"
-            aria-label="Avatar pengguna"
-          >
-            A
-          </div>
-        </div>
       </aside>
 
       {/* Mobile: bottom navigation horizontal */}
@@ -35,7 +27,7 @@ export default function Sidebar({ active, onSelect }) {
         className="fixed bottom-4 left-4 right-4 z-20 md:hidden flex items-center justify-center gap-2 px-3 py-2 h-[62px] rounded-3xl bg-white shadow-lg"
         aria-label="Navigasi bawah"
       >
-        {NAV_ITEMS.map((item) => {
+        {items.map((item) => {
           const Icon = item.icon;
           return (
             <button

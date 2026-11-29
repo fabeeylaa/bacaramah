@@ -3,7 +3,7 @@ import { useState } from 'react';
 import DocumentCard from './DocumentCard.jsx';
 import PasteLinkBox from './PasteLinkBox.jsx'; 
 
-export default function DocumentList({ documents, selectedId, onSelect, role, onDelete, onSaveLink }) {
+export default function DocumentList({ documents, selectedId, onSelect, role, onDelete, onSaveLink, allDocuments = documents, emptyText }) {
   const [query, setQuery] = useState('');
   const filtered = documents.filter(d => d.title.toLowerCase().includes(query.toLowerCase()));
   
@@ -11,8 +11,8 @@ export default function DocumentList({ documents, selectedId, onSelect, role, on
     <section aria-label="Daftar dokumen" className="flex flex-col gap-3 min-h-0 h-full">
       {role === 'guru' && (
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Total Dokumen</p><p className="font-bold">{documents.length}</p></div>
-          <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Tautan aktif</p><p className="font-bold">{documents.filter(d => d.shareStatus === 'aktif').length}</p></div>
+          <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Total Dokumen</p><p className="font-bold">{allDocuments.length}</p></div>
+          <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Tautan aktif</p><p className="font-bold">{allDocuments.filter(d => d.shareStatus === 'aktif').length}</p></div>
         </div>
       )}
       {/* TAMBAHAN 2: kolom tempel tautan, hanya untuk siswa */}
@@ -28,7 +28,7 @@ export default function DocumentList({ documents, selectedId, onSelect, role, on
       <div className="flex flex-col gap-3 overflow-y-auto pr-1 flex-1">
         {documents.length === 0 && (
           <p className="rounded-2xl bg-white p-4 text-center text-sm text-neutral-500">
-            {role === 'guru' ? 'Belum ada dokumen. Klik “Unggah Dokumen” untuk menambah.' : 'Belum ada bacaan. Tempel tautan dari gurumu di atas.'}
+            {emptyText || (role === 'guru' ? 'Belum ada dokumen. Klik “Unggah Dokumen” untuk menambah.' : 'Belum ada bacaan. Tempel tautan dari gurumu di atas.')}
           </p>
         )}
         {documents.length > 0 && filtered.length === 0 && (
