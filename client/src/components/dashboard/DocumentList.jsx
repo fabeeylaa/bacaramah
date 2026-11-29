@@ -1,6 +1,7 @@
 import { Search } from 'lucide-react';
 import { useState } from 'react';
 import DocumentCard from './DocumentCard.jsx';
+import PasteLinkBox from './PasteLinkBox.jsx'; 
 
 export default function DocumentList({ documents, selectedId, onSelect, role, onDelete }) {
   const [query, setQuery] = useState('');
@@ -13,6 +14,10 @@ export default function DocumentList({ documents, selectedId, onSelect, role, on
           <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Total Dokumen</p><p className="font-bold">{documents.length}</p></div>
           <div className="rounded-2xl bg-white p-3 shadow-sm"><p className="text-xs text-neutral-400">Tautan aktif</p><p className="font-bold">{documents.filter(d => d.shareStatus === 'aktif').length}</p></div>
         </div>
+      )}
+      {/* TAMBAHAN 2: kolom tempel tautan, hanya untuk siswa */}
+      {role === 'siswa' && (
+        <PasteLinkBox onSubmit={(token) => window.location.assign(`/b/${token}`)} />
       )}
       <div className="relative">
         <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" aria-hidden="true" />
