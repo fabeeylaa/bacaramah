@@ -1,5 +1,7 @@
 # Baca Ramah
 
+**Coba langsung: https://bacaramah.vercel.app**
+
 Aplikasi web yang mengubah teks apa pun (tempel teks, PDF, atau DOCX) menjadi tampilan baca yang bisa disesuaikan dengan kenyamanan tiap pembaca. Dibuat untuk siswa dan mahasiswa yang kesulitan membaca, termasuk pembaca dengan disleksia dan literasi rendah.
 
 > Baca Ramah adalah alat bantu kenyamanan dan aksesibilitas, **bukan alat terapi atau diagnosis**. Studi tentang font khusus disleksia (misalnya OpenDyslexic) tidak menemukan peningkatan kecepatan atau akurasi membaca yang konsisten, jadi font khusus hanya salah satu pilihan, bukan klaim medis.
@@ -232,12 +234,29 @@ Pengujian dengan pembaca layar dan skor Lighthouse belum dicatat di repo ini.
 
 ## Deploy
 
-Repo ini belum menyertakan konfigurasi deploy. Susunan yang direncanakan: klien di Vercel, server di Render, database di Neon. Hal yang perlu diperhatikan:
+Aplikasi sudah berjalan di produksi:
 
-- Atur `CLIENT_URL`, `DATABASE_URL`, dan `JWT_SECRET` di layanan server, lalu jalankan `npm run migrate` sekali.
-- Teruskan permintaan `/api` dari alamat klien ke server (rewrite) supaya cookie sesi tetap satu domain.
-- Arahkan semua jalur klien ke `index.html` (SPA fallback) supaya alamat seperti `/b/xxxx` bisa dibuka langsung.
+| Bagian | Layanan | Alamat |
+|---|---|---|
+| Klien | Vercel | https://bacaramah.vercel.app |
+| API | Render | https://bacaramah.onrender.com (cek `/api/health`) |
+| Database | Neon (PostgreSQL) | diatur lewat `DATABASE_URL` |
+
+Konfigurasi klien ada di `client/vercel.json`:
+
+- `/api/*` diteruskan (rewrite) ke API di Render, jadi cookie sesi tetap satu domain dengan klien.
+- Semua jalur lain diarahkan ke `index.html` (SPA fallback), sehingga alamat seperti `/b/xxxx` bisa dibuka langsung.
+
+Langkah deploy dari nol:
+
+1. **Database:** buat database PostgreSQL (mis. di Neon) dan salin `DATABASE_URL`.
+2. **API (Render):** buat Web Service dari folder `server/` dengan build `npm install` dan start `npm start`. Atur `CLIENT_URL` (alamat klien), `DATABASE_URL`, dan `JWT_SECRET`, lalu jalankan `npm run migrate` sekali.
+3. **Klien (Vercel):** impor repo, pilih folder `client/` sebagai root proyek (build `npm run build`, output `dist`). Pastikan tujuan rewrite `/api` di `client/vercel.json` menunjuk ke alamat API Anda.
+
+Catatan:
+
 - Layanan gratis bisa tertidur. Buka situs sekali sebelum demo agar pembukaan pertama tidak lambat.
+- Setelah menarik pembaruan yang memuat migrasi baru, jalankan lagi `npm run migrate` di server produksi.
 
 ## Keterbatasan yang diketahui
 
