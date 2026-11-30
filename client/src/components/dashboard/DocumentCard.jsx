@@ -35,12 +35,12 @@ export default function DocumentCard({ doc, selected, onSelect, role, onEdit, on
         </div>
         <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-neutral-500">{doc.excerpt}</p>
       </button>
-            {(role === 'guru' || doc.owned === false) && (
-        <div className="absolute right-2 top-2 hidden gap-1 group-hover:flex">
+      {(role === 'guru' || doc.owned === false) && (
+        <div className="mt-3 flex justify-end gap-1 md:absolute md:right-2 md:top-2 md:mt-0 md:hidden md:group-hover:flex md:group-focus-within:flex">
           {role === 'guru' && doc.owned !== false && (
-            <button onClick={onEdit} aria-label={`Edit ${doc.title}`} className="grid h-9 w-9 place-items-center rounded-full bg-white text-neutral-500 shadow-sm hover:text-neutral-900"><Pencil size={14} /></button>
+            <button onClick={onEdit} aria-label={`Edit ${doc.title}`} className="grid h-11 w-11 place-items-center rounded-full bg-white text-neutral-500 shadow-sm hover:text-neutral-900 md:h-9 md:w-9"><Pencil size={14} /></button>
           )}
-          <button onClick={onDelete} aria-label={doc.owned === false ? `Hapus ${doc.title} dari daftar` : `Hapus ${doc.title}`} className="grid h-9 w-9 place-items-center rounded-full bg-white text-neutral-500 shadow-sm hover:text-red-600"><Trash2 size={14} /></button>
+          <button onClick={onDelete} aria-label={doc.owned === false ? `Hapus ${doc.title} dari daftar` : `Hapus ${doc.title}`} className="grid h-11 w-11 place-items-center rounded-full bg-white text-neutral-500 shadow-sm hover:text-red-600 md:h-9 md:w-9"><Trash2 size={14} /></button>
         </div>
       )}
     </div>
