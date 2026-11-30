@@ -3,7 +3,7 @@ import { useState } from 'react';
 import DocumentCard from './DocumentCard.jsx';
 import PasteLinkBox from './PasteLinkBox.jsx'; 
 
-export default function DocumentList({ documents, selectedId, onSelect, role, onDelete, onSaveLink, allDocuments = documents, emptyText }) {
+export default function DocumentList({ documents, selectedId, onSelect, role, onDelete, onSaveLink, onEdit, allDocuments = documents, emptyText }) {
   const [query, setQuery] = useState('');
   const filtered = documents.filter(d => d.title.toLowerCase().includes(query.toLowerCase()));
   
@@ -34,7 +34,7 @@ export default function DocumentList({ documents, selectedId, onSelect, role, on
         {documents.length > 0 && filtered.length === 0 && (
           <p className="p-4 text-center text-sm text-neutral-500">Tidak ada dokumen yang cocok.</p>
         )}
-        {filtered.map(doc => <DocumentCard key={doc.id} doc={doc} selected={selectedId===doc.id} onSelect={()=>onSelect(doc.id)} role={role} onDelete={()=>onDelete(doc.id)} />)}
+        {filtered.map(doc => <DocumentCard key={doc.id} doc={doc} selected={selectedId===doc.id} onSelect={()=>onSelect(doc.id)} role={role} onEdit={()=>onEdit(doc.id)} onDelete={()=>onDelete(doc.id)} />)}
       </div>
     </section>
   );

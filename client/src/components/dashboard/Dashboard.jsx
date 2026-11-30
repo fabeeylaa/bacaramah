@@ -10,6 +10,7 @@ import WidgetColumn from './WidgetColumn.jsx';
 import ProfileDrawer from './ProfileDrawer.jsx';
 import UploadDialog from './UploadDialog.jsx';
 import HelpDialog from './HelpDialog.jsx';
+import EditDialog from './EditDialog.jsx';
 import { NAV_ITEMS } from '../../data/navigation.js';
 import Toast from '../Toast.jsx';
 import CalibrationDialog from '../CalibrationDialog.jsx';
@@ -26,6 +27,7 @@ export default function Dashboard({ onExit }) {
   const [selectedId, setSelectedId] = useState(null);
   const [activeNav, setActiveNav] = useState('dokumen');
   const [helpOpen, setHelpOpen] = useState(false);
+  const [editing, setEditing] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [mobileReader, setMobileReader] = useState(false);
@@ -149,6 +151,23 @@ export default function Dashboard({ onExit }) {
     }
   };
 
+  // guru mengubah judul dan isi bacaan: PUT /documents/:id
+  const startEdit = async (id) => {
+    try {
+      const { document } = await api.get(`/documents/${id}`);
+      setEditing({ id, title: document.title, content: document.content });
+    } catch (err) {
+      onNotify(err.message, 'error');
+    }
+  };
+
+  const saveEdit = async ({ title, content }) => {
+    const { document } = await api.put(`/documents/${editing.id}`, { title, content });
+    setDocs((prev) => prev.map((d) => (d.id === document.id ? mapDocument(document, d) : d)));
+    setEditing(null);
+    onNotify('Bacaan diperbarui');
+  };
+
   let listContent;
   if (listState === 'loading') {
     listContent = <p role="status" className="rounded-2xl bg-white p-4 text-center text-sm text-neutral-500">Memuat dokumen…</p>;
@@ -160,7 +179,7 @@ export default function Dashboard({ onExit }) {
       </div>
     );
   } else {
-      listContent = <DocumentList documents={visibleDocs} allDocuments={docs} emptyText={emptyText} selectedId={selectedId} onSelect={selectDoc} role={role} onDelete={deleteDoc} onSaveLink={saveLink} />;
+      listContent = <DocumentList documents={visibleDocs} allDocuments={docs} emptyText={emptyText} selectedId={selectedId} onSelect={selectDoc} role={role} onDelete={deleteDoc} onSaveLink={saveLink} onEdit={startEdit} />;
   }
 
   return (
@@ -194,6 +213,7 @@ export default function Dashboard({ onExit }) {
         </div>
       </div>
       <ProfileDrawer open={profileOpen} onClose={()=>setProfileOpen(false)} />
+      {editing && <EditDialog doc={editing} onSave={saveEdit} onClose={() => setEditing(null)} />}
       <HelpDialog open={helpOpen} role={role} onClose={() => setHelpOpen(false)} />
       <UploadDialog open={uploadOpen} onClose={()=>setUploadOpen(false)} onUpload={addDoc} onImported={addImportedDoc} />
       <CalibrationDialog open={calibrating} profile={profile} onApply={update} onClose={() => { setCalibrating(false); setCalibrationDismissed(true); }} />
