@@ -29,7 +29,7 @@ export default function UserRoles({ onEnter = () => {} }) {
               </li>
               <li className="flex items-start gap-3 text-sm text-brand-light/90">
                 <div className="mt-1 shrink-0"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg></div>
-                <span>Lacak progres membaca dan selesaikan target harian</span>
+                <span>Simpan bacaan dari guru dan baca kapan saja</span>
               </li>
             </ul>
 
@@ -41,7 +41,7 @@ export default function UserRoles({ onEnter = () => {} }) {
           <div className="lg:col-span-5 bg-white border border-brand-border rounded-2xl p-8 sm:p-10 flex flex-col">
             <h3 className="font-heading text-2xl font-bold text-brand-text mb-3">Untuk Guru</h3>
             <p className="text-brand-muted leading-relaxed mb-6">
-              Siapkan bahan bacaan sekali, bagikan ke kelas, dan lihat mana yang sudah diselesaikan siswa.
+              Siapkan bahan bacaan sekali, lalu bagikan ke siswa lewat satu tautan.
             </p>
 
             <ul className="space-y-2.5 mb-8 text-sm text-brand-muted">
@@ -55,12 +55,12 @@ export default function UserRoles({ onEnter = () => {} }) {
               </li>
               <li className="flex items-start gap-3">
                 <div className="mt-1 shrink-0 text-brand"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg></div>
-                <span>Pantau progres membaca tiap siswa</span>
+                <span>Cabut tautan kapan saja saat materi tidak lagi dipakai</span>
               </li>
             </ul>
 
             <button onClick={() => onEnter('daftar')} className="mt-auto inline-flex min-h-[44px] items-center justify-center px-6 rounded-lg border border-brand-border bg-brand-surface text-brand-text font-heading font-bold text-sm hover:bg-brand-light hover:text-brand-dark transition-colors">
-              Kelola Kelas
+              Mulai Mengajar
             </button>
           </div>
         </div>

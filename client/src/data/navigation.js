@@ -1,4 +1,4 @@
-import { FileText, Share2, BookMarked, SlidersHorizontal, Sparkles, HelpCircle } from 'lucide-react';
+import { FileText, Share2, SlidersHorizontal, Sparkles, HelpCircle } from 'lucide-react';
 
 // roles kosong = tampil untuk semua peran
 export const NAV_ITEMS = [

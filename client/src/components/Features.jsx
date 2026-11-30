@@ -4,27 +4,27 @@ import owl from '../assets/owl-mascot.svg';
 
 const cards = [
   {
-    icon: <BookOpen className="w-7 h-7" />,
-    tag: 'Sertifikat',
-    title: 'Dapatkan Sertifikat',
-    desc: 'Tambahkan nilai pada sertifikat Anda dan tingkatkan peluang diterima di impian Anda.',
+    icon: <Sliders className="w-7 h-7" />,
+    tag: 'Tampilan',
+    title: 'Tampilan yang Bisa Diatur',
+    desc: 'Pilih font ramah disleksia, atur ukuran, jarak, dan warna latar. Pengaturanmu tersimpan di akun.',
   },
   {
-    icon: <Sliders className="w-7 h-7" />,
-    tag: 'Instruktur',
-    title: 'Instruktur Ahli',
-    desc: 'Instruktur terbaik membawa pengalaman, pengetahuan, dan keseruan dalam materi.',
+    icon: <BookOpen className="w-7 h-7" />,
+    tag: 'Suara',
+    title: 'Bacaan yang Bisa Didengar',
+    desc: 'Dengarkan teks dibacakan dengan kecepatan yang bisa kamu atur, sambil tetap melihat teksnya.',
   },
   {
     icon: <Check className="w-7 h-7" />,
-    tag: 'Dukungan',
-    title: 'Dukungan Penuh',
-    desc: 'Dapatkan akses selamanya ke kursus dan sumber daya, serta bantuan setiap saat.',
+    tag: 'Berbagi',
+    title: 'Materi Langsung ke Siswa',
+    desc: 'Guru mengunggah PDF atau DOCX dan membagikannya lewat satu tautan. Siswa tinggal membuka dan membaca.',
   },
 ];
 
 export default function Features() {
-  const bannerTitle = "Spesial Spesial Untuk Anda";
+  const bannerTitle = "Membaca Terasa Lebih Mudah";
   const words = bannerTitle.split(' ');
 
   return (
@@ -48,20 +48,20 @@ export default function Features() {
                   whileInView={{ y: 0 }}
                   transition={{ delay: i * 0.1, duration: 0.5, ease: "easeOut" }}
                   viewport={{ once: true }}
-                  className={word === 'Spesial' ? 'text-[#F2A93B]' : ''}
+                  className={word === 'Mudah' ? 'text-[#F2A93B]' : ''}
                 >
                   {word}
                 </motion.span>
               ))}
             </h2>
             <p className="text-neutral-300 text-lg">
-              Solusi lengkap untuk meningkatkan kemampuan membaca, memahami teks, dan mengelola materi dengan nyaman.
+              Baca Ramah membantu siswa yang kesulitan membaca, dan memudahkan guru menyiapkan bahan bacaannya.
             </p>
           </div>
 
           {/* Owl Mascot (replaces "Lihat Semua Fitur" button) */}
           <div className="hidden lg:block shrink-0">
-            <img src={owl} alt="Mascot" className="w-48 xl:w-56 drop-shadow-xl" />
+            <img src={owl} alt="Maskot burung hantu Baca Ramah" className="w-48 xl:w-56 drop-shadow-xl" />
           </div>
         </motion.div>
 
