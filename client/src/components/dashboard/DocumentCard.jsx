@@ -34,12 +34,6 @@ export default function DocumentCard({ doc, selected, onSelect, role, onEdit, on
           <ArrowUpRight size={16} className="shrink-0 text-neutral-300 group-hover:text-neutral-600" aria-hidden="true" />
         </div>
         <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-neutral-500">{doc.excerpt}</p>
-        <div className="mt-3 flex items-center gap-2">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-100">
-            <div className="h-full rounded-full bg-[#E8981D]" style={{ width: `${doc.progress}%` }} />
-          </div>
-          <span className="text-[10px] font-semibold text-neutral-400">{doc.progress}%</span>
-        </div>
       </button>
             {(role === 'guru' || doc.owned === false) && (
         <div className="absolute right-2 top-2 hidden gap-1 group-hover:flex">
