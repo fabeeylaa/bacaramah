@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { BookOpen, Menu, X } from '../Icons.jsx';
+import Logo from '../Logo.jsx';
+import { Menu, X } from '../Icons.jsx';
 
 const links = [
   { label: 'Fitur Utama', href: '#fitur' },
@@ -20,8 +21,8 @@ export function Navbar1({ onEnter = () => {} }) {
           className="flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-brand-light"
           aria-label="Beranda Baca Ramah"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-white">
-            <BookOpen className="h-6 w-6" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white">
+            <Logo size={24} />
           </span>
           <span className="hidden font-heading text-xl font-bold text-brand-text sm:inline">
             Baca Ramah

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
+import { FlowButton } from './ui/flow-button.jsx';
 
 const heroThemes = [
   { id: 'white', label: 'Putih', bg: '#FFFFFF', fg: '#1F2933', border: '#E6DFD0' },
@@ -11,20 +12,6 @@ const heroThemes = [
 
 const title = 'Membaca lebih nyaman untuk setiap mata';
 
-const container = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { staggerChildren: 0.05, staggerDirection: 1, duration: 0.45 },
-  },
-};
-
-const word = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
-};
-
 const sizeLabels = { sm: 'Kecil', md: 'Sedang', lg: 'Besar' };
 
 export default function Hero({ onEnter }) {
@@ -33,8 +20,6 @@ export default function Hero({ onEnter }) {
   const [size, setSize] = useState('md');
   const [lineFocus, setLineFocus] = useState(true);
   const sizes = { sm: 'text-sm', md: 'text-base', lg: 'text-lg' };
-
-  const words = title.split(' ');
 
   const resetSettings = () => {
     setTheme(heroThemes[0]);
@@ -50,17 +35,13 @@ export default function Hero({ onEnter }) {
         {/* Left: Text */}
         <div className="text-left">
           <motion.h1
-            variants={container}
-            initial="hidden"
-            whileInView="show"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
             className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-text mb-6 leading-[1.1]"
           >
-            {words.map((w, i) => (
-              <motion.span key={i} variants={word} className="inline-block">
-                {w}{' '}
-              </motion.span>
-            ))}
+            {title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -72,18 +53,13 @@ export default function Hero({ onEnter }) {
             Platform pembaca teks inklusif yang menyesuaikan ukuran huruf, spasi, warna latar, hingga fokus baris sesuai kebutuhan kenyamanan Anda.
           </motion.p>
           <div className="flex gap-4">
-            <button
-              onClick={() => onEnter('daftar')}
-              className="px-8 py-4 rounded-full bg-neutral-900 text-white font-semibold hover:bg-neutral-800 transition-all shadow-lg"
-            >
-              Mulai Membaca
-            </button>
-            <a
-              href="#fitur"
-              className="px-8 py-4 rounded-full border border-neutral-200 bg-white text-neutral-800 font-medium hover:bg-neutral-50 transition-colors"
-            >
-              Pelajari Fitur
-            </a>
+            <FlowButton
+              text="Mulai Membaca"
+              onClick={(e) => {
+                e.preventDefault();
+                onEnter('masuk');
+              }}
+            />
           </div>
         </div>
 
@@ -92,9 +68,10 @@ export default function Hero({ onEnter }) {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ scale: 1.02 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="rounded-2xl border border-brand-border shadow-xl overflow-hidden transition-all duration-300"
+            className="rounded-2xl border border-brand-border shadow-xl overflow-hidden transition-all duration-300 cursor-default"
             style={{ background: theme.bg, borderColor: theme.border }}
           >
             <div className="px-4 py-3 border-b border-brand-border/30 flex items-center justify-between text-[10px] font-bold text-brand uppercase tracking-widest">

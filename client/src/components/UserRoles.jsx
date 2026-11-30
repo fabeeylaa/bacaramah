@@ -1,3 +1,13 @@
+import { motion } from 'motion/react';
+
+const cardAnim = (i) => ({
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  whileHover: { y: -8, transition: { duration: 0.2 } },
+  transition: { delay: i * 0.15, duration: 0.6, ease: 'easeOut' },
+  viewport: { once: true },
+});
+
 export default function UserRoles({ onEnter = () => {} }) {
   return (
     <section id="peran" className="scroll-mt-28 py-20">
@@ -12,7 +22,7 @@ export default function UserRoles({ onEnter = () => {} }) {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-brand text-white rounded-2xl p-8 sm:p-10">
+          <motion.div key="siswa" {...cardAnim(0)} className="lg:col-span-7 bg-brand text-white rounded-2xl p-8 sm:p-10">
             <h3 className="font-heading text-2xl font-bold mb-3">Untuk Siswa</h3>
             <p className="text-brand-light/90 leading-relaxed mb-6">
               Baca materi sekolah tanpa pusing. Atur tampilan teks sekali, lalu simpan sebagai profil baca yang dipakai otomatis di setiap dokumen.
@@ -36,9 +46,9 @@ export default function UserRoles({ onEnter = () => {} }) {
             <button onClick={() => onEnter('daftar')} className="inline-flex min-h-[44px] items-center px-6 rounded-lg bg-white text-brand font-heading font-bold text-sm hover:bg-brand-light transition-colors">
               Mulai Belajar
             </button>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-5 bg-white border border-brand-border rounded-2xl p-8 sm:p-10 flex flex-col">
+          <motion.div key="guru" {...cardAnim(1)} className="lg:col-span-5 bg-white border border-brand-border rounded-2xl p-8 sm:p-10 flex flex-col">
             <h3 className="font-heading text-2xl font-bold text-brand-text mb-3">Untuk Guru</h3>
             <p className="text-brand-muted leading-relaxed mb-6">
               Siapkan bahan bacaan sekali, lalu bagikan ke siswa lewat satu tautan.
@@ -62,7 +72,7 @@ export default function UserRoles({ onEnter = () => {} }) {
             <button onClick={() => onEnter('daftar')} className="mt-auto inline-flex min-h-[44px] items-center justify-center px-6 rounded-lg border border-brand-border bg-brand-surface text-brand-text font-heading font-bold text-sm hover:bg-brand-light hover:text-brand-dark transition-colors">
               Mulai Mengajar
             </button>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

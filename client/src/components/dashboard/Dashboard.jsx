@@ -86,10 +86,10 @@ export default function Dashboard({ onExit }) {
   }, []);
 
   const handleNavSelect = (id) => {
-    if (id === 'tampilan') { setProfileOpen(true); return; }
-    if (id === 'kalibrasi') { setCalibrating(true); return; }
-    if (id === 'bantuan') { setHelpOpen(true); return; }
     setActiveNav(id);
+    if (id === 'tampilan') { setProfileOpen(true); }
+    else if (id === 'kalibrasi') { setCalibrating(true); }
+    else if (id === 'bantuan') { setHelpOpen(true); }
     setMobileReader(false);
   };
 
@@ -186,7 +186,7 @@ export default function Dashboard({ onExit }) {
     <div className="flex min-h-dvh flex-col bg-gradient-to-br from-[#DCE7F5] via-[#F6EFD9] to-[#FDE7D7] p-3 sm:p-4 lg:h-dvh lg:overflow-hidden lg:p-6">
       <div className="mx-auto flex w-full max-w-[1600px] flex-1 gap-4 lg:min-h-0">
         <Sidebar active={activeNav} onSelect={handleNavSelect} role={role} />
-        <div className="flex min-w-0 flex-1 flex-col gap-4 lg:min-h-0">
+        <div className="flex min-w-0 flex-1 flex-col gap-4 pt-16 sm:pt-0 lg:min-h-0">
           <TopBar role={role} name={user.name} email={user.email} section={sectionLabel} onUpload={()=>setUploadOpen(true)} onExit={onExit} />
           {role === 'siswa' && isNew && !calibrationDismissed && (
             <section aria-label="Kalibrasi Nyaman" className="flex flex-wrap items-center gap-3 rounded-3xl bg-white px-5 py-4 shadow-[0_2px_20px_rgba(31,42,40,0.06)]">

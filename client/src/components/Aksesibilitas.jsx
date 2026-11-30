@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+
 const ITEMS = [
   { judul: 'Font ramah disleksia', isi: 'Pilih Lexend, Atkinson Hyperlegible, atau OpenDyslexic. Huruf dibuat mudah dibedakan.' },
   { judul: 'Ukuran dan jarak teks', isi: 'Atur ukuran huruf, jarak antar baris, jarak antar huruf, dan lebar kolom sesuai kenyamananmu.' },
@@ -20,11 +22,19 @@ export default function Aksesibilitas() {
           </p>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {ITEMS.map((it) => (
-            <li key={it.judul} className="bg-white border border-brand-border rounded-2xl p-6">
+          {ITEMS.map((it, i) => (
+            <motion.li
+              key={it.judul}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -5, boxShadow: "0 10px 20px rgba(0,0,0,0.05)" }}
+              transition={{ delay: i * 0.1, duration: 0.4 }}
+              viewport={{ once: true }}
+              className="bg-white border border-brand-border rounded-2xl p-6"
+            >
               <h3 className="font-heading text-lg font-bold text-brand-text mb-2">{it.judul}</h3>
               <p className="text-sm text-brand-muted leading-relaxed">{it.isi}</p>
-            </li>
+            </motion.li>
           ))}
         </ul>
       </div>

@@ -4,9 +4,10 @@ import Logo from '../Logo.jsx';
 
 export default function TopBar({ role, name, email, section = 'Dokumen', onUpload, onExit }) {
   return (
-    <header className="flex items-center gap-3 bg-white rounded-3xl px-4 py-3 shadow-[0_2px_20px_rgba(31,42,40,0.06)] shrink-0">
+    <header className="fixed top-3 left-0 right-0 sm:sticky sm:top-3 z-30 flex items-center gap-3 bg-white/80 backdrop-blur-xl rounded-full px-4 py-3 border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)] shrink-0">
       <div className="flex items-center gap-2 md:hidden">
         <Logo size={28} />
+        <span className="font-heading text-lg font-bold text-brand-text">Baca Ramah</span>
       </div>
       <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1 text-sm font-medium">
         <span className="text-neutral-400">Beranda</span>

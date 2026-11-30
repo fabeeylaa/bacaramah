@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Eye, EyeOff, X } from 'lucide-react';
 import owl from '../assets/owl-reading.svg';
 import barChart from '../assets/bar-chart.svg';
+import Logo from '../components/Logo.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const ROLES = [
@@ -58,14 +59,7 @@ export default function Auth({ initialMode = 'masuk', onBack, onSuccess }) {
         {/* Top bar */}
         <div className="relative z-10 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F5E3C6]">
-              <span
-                className="text-2xl font-black text-[#14284B]"
-                style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
-              >
-                R
-              </span>
-            </div>
+            <Logo size={30} />
             <span className="text-xl font-black text-[#14284B] md:text-2xl">Baca Ramah</span>
           </div>
           <button
